@@ -411,14 +411,186 @@
 433: 24.2 V max with resistor removed
 434: 25.4 V with 1M from PWM reference to supply
 435: 10.18 V no load with minimum voltage setting, no resistor added. Oscillator, PWM reference, supply, regulator output
-436: 5.46 V output at 3.3 ohm load, minimum voltage settings. Input capacitor still 270 uF, output capacitor 100 uF. Oscillator, PWM reference, supply, output divider.
+436: 5.46 V output at 3.3 ohm load, minimum voltage setting. Input capacitor still 270 uF, output capacitor 100 uF. Oscillator, PWM reference, supply, output divider.
 437: Output capacitor replaced from 100 to 470 uF. Ground still at GND2
 438: Input capacitor replaced from 270 to 1500 uF. 5.28 V output.
 439: 20 kHz, 5.33 V output
 440: Current draw on 100 mOhm, PWM reference, supply. 5.28 V output.
 441: 10 kHz, 5.29 V output
 442: Current draw, input, supply, ground at input -. Input 3.342 * 3.71 = 12.4 W, output 8.48 W, efficiency 68.4%. (not accurate due to averaging at high deviation)
-443: 22 V 50 ohm. Input 3.459 x 3.22 = 11.138 W, output: 9.68 W, efficiency 86.91 %.
-444: 20 kHz. Input 3.474 * 3.15 = 10. 94 W, efficiency 88.48 %
-445: ZK-S4 converter in 3.443 x 3.36 = 11.568 W, efficiency 83.68 %.
+443: 22 V 50.9 ohm. Input 3.459 x 3.22 = 11.138 W, output: 9.509 W, efficiency 85.37 %.
+444: 20 kHz. Input 3.474 * 3.15 = 10.94 W, efficiency 86.92 %
+445: ZK-S4 converter in 3.443 x 3.36 = 11.568 W, efficiency 82.2 %.
 446: Input 3.486 * 3.17 = 11.05 W, output 5.3 V * 5.3 V/ 3.3 ohm = 8.512 W, efficiency 77.03 %.
+447: 10 kHz, 5.24 V 3.3 ohm load. Oscillator, PWM reference, output divider, 1.25 V reference. Ground at fuse -. 850F capacitor on charger.
+448: PWM reference capacitor removed. 5 V output.
+449: 5 kHz
+450: MOSFET gate
+451: No charging interference.
+452: Ground at GND2
+453: Current draw, PWM reference, output divider
+454: Oscillator, PWM reference, output divider, 1.25 V
+455: 10 kHz
+456: 20 V 50 ohm
+457: 15 V
+458: 20 V 150 ohm
+459: 10 V 20 ohm
+460: 8 V 8 ohm
+461: 5 kHz
+462: 5 kHz 16 V 50 ohm, clean sound
+463: 32 ohm, noisy
+464: 10 nF PWM reference capacitor re-added.
+465: 22 V clean
+466: 16 V noisy
+467: Channel 4: TLV1824 output. Clean 16.7 V
+468: 100 ohm + 10 uF capacitor added to TLV1824 output. Oscillator, PWM reference, capacitor, comparator output. 16 V 32 ohm.
+469: 8 V 32 ohm
+471: 7.5 V 4.7 ohm
+470: 8 V 8 ohm
+472: Voltage setting turned up. 4.7 V 4.7 ohm
+473: 7.5 V, channel 3: gate
+474: 4.7 V
+475: 7.5 V, channel 4: supply
+476: 4.7 V
+477: 100 mOhm shunt removed from input. 8 V 4.7 ohm
+478: 8 V 32 ohm. Oscillator, PWM reference, capacitor, comparator output
+479: Channel 3: 12/32 output voltage
+480: 16 V 50 ohm load connect. Oscillator, PWM reference, comparator output, 1/11 output voltage
+481: 24 V load connect
+482: Capacitor replaced from 10 uF to 1 uF
+483: Load connect 10 V -> 9 V, 4.7 ohm
+485: 4.8 V 1.1 ohm. Oscillator, PWM reference, capacitor, comparator output
+487: Capacitor replaced from 11 uF to 1 uF.
+486: Channel 3: output current draw on 100 mOhm
+488: Oscillator, PWM reference, capacitor, comparator output
+489: Load connect
+490: Channel 3: 1/11 output voltage
+491: 10 kHz
+492: 22.6 V max voltage at 10 kHz, 50 ohm. Oscillator, PWM reference, supply, comparator output. ZK-S4 converter max output 26.8 V.
+493: Oscillator, PWM reference, current draw on 20 mOhm
+494: Runaway begins
+495: Runaway. Gate, PWM reference, current draw
+496: Stabilization after runaway on startup at 8.6 kHz, output 24 V
+497: No comparator output capacitor. 24.1 V
+498: Max voltage setting 24.4 V
+499: Oscillator, PWM reference, current draw
+500: 10 kHz max voltage setting 24.4 V 50 ohm, current 0.49 A, PWM reference to oscillator average ratio 1.38, battery on charger
+501: 20 V 20 ohm, current 1 A, ratio 1.388
+502: 14.6 V 10.2 ohm, current 1.43 A, ratio 1.399
+503: 12.2 V 8 ohm, current 1.53 A, ratio 1.4
+504: 10.8 V 6.9 ohm, current 1.57 A, ratio 1.402
+505: 9.2 V 5.7 ohm, current 1.61 A, ratio 1.402
+506: 7.65 V 4.7 ohm, current 1.63 A, ratio 1.401
+507: 5.65 V 3.3 ohm, current 1.71 A, ratio 1.4
+508: Lowering voltage setting. 8.4 V 2.55 A, ratio 1.24
+509: 8 V noisy
+510: 7 V
+511: Noise with 100 ohm + 1 uF on TLV1824 output
+512: Noise with 100 ohm + 10 uF
+513: 8.4 V max 3.3 ohm
+514: 10 V max 4.7 ohm
+515: 11.1 V max 5.7 ohm
+516: 12.3 V max 6.9 ohm
+517: 13.1 V max 8 ohm
+518: 14.6 V max 10.2 ohm
+519: Runaway at higher voltage setting
+520: Comparator capacitor replaced to 1 uF, 15 V max
+521: 18.9 V max 20 ohm
+522: Runaway at higher voltage setting
+523: No comparator output capacitor. 20 V 20 ohm.
+524: Oscillator, PWM reference, supply, comparator output
+525: 1 uF comparator output capacitor reconnected, channel 3: capacitor
+526: Channel 1: gate
+527: Capacitor disconnected, channel 3: supply
+528: 5 kHz
+529: Capacitor reconnected.
+530: No charger interference
+531: Channel 3: Current draw from GND2 to Fuse +
+532: No capacitor
+533: Max voltage setting 5.8 V 3.3 ohm. 10 kHz. Oscillator, PWM reference, current from GND2 to Fuse +
+534: Min voltage setting 5.4 V
+535: 8.35 V max
+536: 4.7 ohm load. Noise starts at adjusting down voltage, 9.6 V.
+537: 8 ohm -> 12.1 V
+538: 10.2 ohm -> 13.2 V
+539: 20 ohm -> 16.35 V
+540: 50 ohm -> 12.8 V
+541: 50 ohm max 24.1 V
+542: 23.4 V max at 20 kHz
+543: Noise at 11.65 V
+544: 19.6 V max at 20 ohm
+545: Noise 16.06 V
+546: Largest noise amplitude 10.82 V
+547: 10 V max at 4.7 ohm
+548: Noise at 9.6 V
+549: 5.2 V minimum at 2.2 ohm
+550: 6.85 V max
+551: Voltage setting increased, 4.06 V
+552: 40 kHz 22.3 V max at 50 ohm (Oscillator resistor set to 1.06 kOhm. 2.12k = 20 kHz, 4.33k = 10 kHz)
+553: 19.6 V noise starts
+554: Highest amplitude at 14.66 V 2.2 kHz
+555: 18.8 V max at 20 ohm
+556: 16.6 V noise starts
+557: Highest amplitude at 10.9 V 1.3 kHz
+558: 9.82 V max at 4.7 ohm
+559: Highest amplitude at 7.45 V 1.2 kHz
+560: 6.83 V max at 2.2 ohm
+561: Highest amplitude at 5.55 V 1.4 kHz
+562: Measuring efficiency. 20 V at 50.9 ohm 40 kHz. Input, supply, current on 100 mOhm. In 3.595 * 2.57 = 9.239 W, out 7.856 W, efficiency 85.03 %
+563: 20 kHz. In 3.618 * 2.51 = 9.081 W, efficiency 86.51 %
+564: 10 kHz. 3.586 * 2.57 = 9.216 W, efficiency 85.24 %
+565: 5 kHz. 3.523 * 2.81 = 9.9 W, efficiency 79.35 %
+566: Load change 10 kHz 24 V: 50 ohm. Oscillator, PWM reference, current draw from GND2 to Fuse + 
+567: 106 ohm
+568: 150 ohm
+569: 20 kHz 50 ohm
+570: 106 ohm
+571: 150 ohm
+572: Load connect 23.4 -> 23 V 50 ohm
+573: Oscillator, PWM reference, supply, 1/11 output
+574: PicoScope measurement. 3.8 V unloaded battery, 20 V output at 50 ohm, 20 kHz. Oscillator, PWM reference, ground at GND2
+575: Oscillator, PWM output
+576: Oscillator, MOSFET gate
+577: 5x resolution. Oscillator, PWM output
+578: Oscillator, MOSFET gate
+579: 20 kHz 23.1 V max. Osciallator, PWM reference, 1/11 output
+580: Ripple at 20 V
+581: Ripple at 18 V
+582: Ripple at 10.5 V
+583: Ripple at 8 V
+584: Ripple at 5 V
+585: Current signal is touched by a finger
+586: Channel 4: supply
+587: Not touched
+588: Touched, input
+589: 23.1 V, PWM reference capacitor replaced from 10n to 6.8n. Oscillator, PWM reference, 1/11 output
+590: 20 V
+592: 10.5 V
+591: 18 V ripple
+593: 8 V
+594: 5 V
+595: 20 ohm 19.5 V max
+596: 15 V
+597: 11 V
+598: 8 V
+599: 6 V
+600: 5 V
+601: 4.7 ohm 10 V max
+602: 9 V noisy
+603: 8 V
+604: 6 V
+605: 40 kHz, 4.7 ohm, 9.9 V max
+606: 9 V
+607: 8 V
+608: 6 V
+609: 960 uF output capacitor. 10.06 V max
+610: 9 V
+612: 6 V
+611: 8 V
+613: 20 kHz 10.09 V max
+614: 9  V
+615: 8 V
+616: 6 V
+617: PWM reference capacitor replaced from 6.8n to 15n. 8 V
+618: 33n
+619: Output capacitor replaced from 940 uF to 470 uF

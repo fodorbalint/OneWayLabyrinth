@@ -89,15 +89,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       width: 100%;
       height: 100%;
     }
-    #chartDiv {
+    #chartDivContainer {
       flex-grow: 1;
-      margin-top: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    #chartDiv {
+      position: absolute;
+      top: 100px;
+      bottom: 0px;
+      left: 0px;
+      right: 0px;
       overflow-x: scroll;
       overflow-y: scroll;
     }
     #chart {
       height: 100%;
       display: block;
+    }
+    #countCycleLines {
+      opacity: 0.5;
     }
     .ch1 {
       color: yellow;
@@ -110,6 +121,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     .ch4 {
       color: #ff8080;
+    }
+    #rightControls {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      user-select: none;
+    }
+    #cycleResult {
+      margin-right: 20px;
+    }
+    #cycleDiv {
+      margin-right: 20px;
+    }
+    #countCycles {
+      width: 25px;
+      height: 25px;
+      vertical-align: middle;
+      margin-bottom: 5px;
+    }
+    #helpTextLayer {
+      position: absolute;
+      left: 0px;
+      top: 0px;
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #helpText {
+      width: 600px;
+      border: 1px solid gray;
+      padding: 20px;
+      user-select: none;
     }
     #logFilesFullContainer {
       display: flex;
@@ -145,13 +194,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     #zoomLevelDiv {
       position: fixed;
-      left:20px;
-      top:20px;
+      left: 20px;
+      top: 20px;
+      user-select: none;
     }
     #logDiv {
       position: fixed;
-      left:160px;
-      top:20px;
+      left: 160px;
+      top: 20px;
       display: flex;
       align-items: flex-start;
     }  
@@ -210,25 +260,75 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
   <div id="mainDiv">
-    <div id="chartDiv"><svg preserveAspectRatio="none" id="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0">
-        <path d="" id="line1" stroke="yellow" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
-        <path d="" id="line2" stroke="lime" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
-        <path d="" id="line3" stroke="cyan" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
-        <path d="" id="line4" stroke="#ff8080" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
-        <path d="" id="crosshair" stroke="white" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
-        <path d="" id="zoomRect" stroke="white" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
-      </svg></div>
+    <div id="chartDivContainer">
+      
+      <div id="zoomLevelDiv">
+        Zoom: 
+        <input id="zoomLevel" type="text" style="width:60px; height:25px; margin-bottom: 5px;" /><br />
+        <button id="button1" onclick="showHideLine(1)" style="width:25px; height:25px; background-color: yellow; border: 1px solid gray"></button>
+        <button id="button2" onclick="showHideLine(2)" style="width:25px; height:25px; background-color:lime; display:inline; border:1px solid gray"></button>
+        <button id="button3" onclick="showHideLine(3)" style="width:25px; height:25px; background-color: cyan; display:inline; border:1px solid gray"></button>
+        <button id="button4" onclick="showHideLine(4)" style="width:25px; height:25px; background-color: #ff8080; display:inline; border:1px solid gray"></button>
+      </div>
+      <div id="logDiv">
+        <!--<select name="logFiles" id="logFiles">
+            <option value="">-- Choose an option --</option>
+      <?php
+                /*foreach ($results as $file) {
+                    print "\t\t<option value='$file'>$file</option>\n";
+                }*/
+            ?>
+        </select>-->
+        <textarea id="description" rows="3"></textarea>
+        <input type="button" class="activeButton" id="updateDesc" value="Update" />
+      </div>
+
+      <div id="chartDiv">
+        <svg preserveAspectRatio="none" id="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0">
+          <path d="" id="line1" stroke="yellow" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
+          <path d="" id="line2" stroke="lime" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
+          <path d="" id="line3" stroke="cyan" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
+          <path d="" id="line4" stroke="#ff8080" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
+          <path d="" id="countCycleLines" stroke="white" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" />
+          <path d="" id="crosshair" stroke="white" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
+          <path d="" id="zoomRect" stroke="white" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />
+        </svg>
+      </div>
+      <div id="helpTextLayer">
+          <div id="helpText">
+            <b>Left mouse button drag:</b> Zoom to the drawn rectangle. While dragging it, the info box will show the average values of each channel within the time range.<br />
+            <b>Right mouse button drag:</b> Move chart horizontally<br />
+            <b>Wheel up:</b> Zoom in<br />
+            <b>Wheel down:</b> Zoom out<br />
+            <b>Left mouse button click:</b> Zoom in fully at the mouse position<br />
+            <b>Right mouse button click:</b> Zoom out fully. If rectangle zoom has been used, the first click will restore the vertical scale.<br />
+            <br />
+            You can resize the list column by dragging its left side.<br />
+            The mouse click zooms in to 2 pixels per measurement point. This can be increased by entering a number in the Zoom text field.   
+        </div>
+      </div>
+      <div id="rightControls">
+        <div id="cycleResult">
+        </div>
+        <div id="cycleDiv">
+          Count cycles:<br />
+          <button id="button5" onclick="showHideCycles(1)" style="margin-top: 5px; width:25px; height:25px; background-color: yellow; border: 1px solid gray; opacity: 0.5"></button>
+          <button id="button6" onclick="showHideCycles(2)" style="width:25px; height:25px; background-color:lime; display:inline; border:1px solid gray; opacity: 0.5"></button>
+          <button id="button7" onclick="showHideCycles(3)" style="width:25px; height:25px; background-color: cyan; display:inline; border:1px solid gray; opacity: 0.5"></button>
+          <button id="button8" onclick="showHideCycles(4)" style="width:25px; height:25px; background-color: #ff8080; display:inline; border:1px solid gray; opacity: 0.5"></button>
+        </div>
+        <input type="button" id="helpButton" class="activeButton" value="Help" />
+      </div>
+    </div>
     <div id="logFilesFullContainer">
       <select name="logFilesFull" id="logFilesFull" size="2">
   <?php
-          $dir = 'c:/Users/Balint/OneDrive/Documents/BatteryTest/new logs/';
-          $dir = "c:/Users/Balint/OneWayLabyrinth/new logs/";
           $dir = "new logs/";
           $handler = opendir($dir);
           $results = array();
           while ($file = readdir($handler)) {
               if ($file != "." && $file != "..") {
-                  if(preg_match('/voltage4_log_(\d+).txt/', $file)) {
+                  if(preg_match('/voltage4_log_\d+.txt/', $file)) {
                       $results[] = $file;
                   }
               }
@@ -264,26 +364,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
   </div>
   <div id="infoBox"></div>
-  <div id="zoomLevelDiv">
-    Zoom: 
-    <input id="zoomLevel" type="text" style="width:60px; height:25px; margin-bottom: 5px;" /><br />
-    <button id="button1" onclick="showHideLine(1)" style="width:25px; height:25px; background-color: yellow; border: 1px solid gray"></button>
-    <button id="button2" onclick="showHideLine(2)" style="width:25px; height:25px; background-color:lime; display:inline; border:1px solid gray"></button>
-    <button id="button3" onclick="showHideLine(3)" style="width:25px; height:25px; background-color: cyan; display:inline; border:1px solid gray"></button>
-    <button id="button4" onclick="showHideLine(4)" style="width:25px; height:25px; background-color: #ff8080; display:inline; border:1px solid gray"></button>
-  </div>
-  <div id="logDiv">
-    <!--<select name="logFiles" id="logFiles">
-        <option value="">-- Choose an option --</option>
-  <?php
-            foreach ($results as $file) {
-                print "\t\t<option value='$file'>$file</option>\n";
-            }
-        ?>
-    </select>-->
-    <textarea id="description" rows="3"></textarea>
-    <input type="button" class="activeButton" id="updateDesc" value="Update" />
-  </div>
   <script src="zoom.js?v=<?=time()?>"></script>
   <script>
     //962 in my browser window. In order to lay one data point per pixel, if there are 3500 samples per second, one second must be 3500/962 * 100vh wide      

@@ -9,8 +9,12 @@ const logFilesFull = document.getElementById("logFilesFull");
 const resizeColumn = document.getElementById("resizeColumn");
 const description = document.getElementById("description");
 const updateButton = document.getElementById("updateDesc");
+const helpButton = document.getElementById("helpButton");
+const helpTextLayer = document.getElementById("helpTextLayer");
 const crosshair = document.getElementById("crosshair");
 const zoomRect = document.getElementById("zoomRect");
+const countCycleLines = document.getElementById("countCycleLines");
+const cycleResult = document.getElementById("cycleResult");
 let zoomFactor = 1.1;
 const MAX_ZOOM = 2;
 const MIN_V_RANGE = 0.05;
@@ -27,10 +31,22 @@ let maxV = 0;
 let maxH = 0; // last timestamp in microseconds
 let scaleMaxH = 0; // number of items in the file -> svg viewBox width
 let scaleMaxV = 0; // graph screen height -> svg viewBox height
-let mouseX = 0;
+let endMouseX = 0; // actual position before the move event ends
+let endMouseY = 0;
+let mouseX = 0; // updates to endMouseX at the end of the move event
 let mouseY = 0;
 let startMouseX = 0;
 let startMouseY = 0;
+let countCycleLowY = -1; // y-position of count cycle line
+let countCycleHighY = -1;
+let countCycleStartLowY = -1; // saved y-position at start of drag 
+let countCycleStartHighY = -1;
+let moveCountStartLowY = -1; // mouse y-position at start of drag
+let moveCountStartHighY = -1;
+let valuesIndexStart = -1;
+let valuesIndexEnd = -1;
+let zoomRectStartX = -1;
+let zoomRectStartY = -1;
 let mouseLeftDown = false;
 let mouseRightDown = false;
 let resizeMouseLeftDown = false;
@@ -38,6 +54,7 @@ let resizeMouseX = 0;
 let timeoutID;
 let timeout2ID;
 let timeout3ID;
+let timeout4ID;
 let all_values;
 const eventSource = new EventSource('check_updates.php');
 let firstLoad = false; // prevents updating settings when scroll state is restored
@@ -70,6 +87,28 @@ document.body.onload = function () {
       document.getElementById("line4").style.display = "none";
       document.getElementById("button4").style.opacity = 0.5;
     } 
+    if (settings.countCycles == 0) {
+      countCycleLines.style.display = "none";
+    }
+    else {
+      var button = document.getElementById("button" + (settings.countCycles + 4));
+      button.style.opacity = 1;
+      countCycleLines.style.display = "inline";
+      switch(settings.countCycles) {
+      case 1:
+          countCycleLines.setAttribute("stroke", "yellow");
+          break;
+        case 2:
+          countCycleLines.setAttribute("stroke", "lime");
+          break;
+        case 3:
+          countCycleLines.setAttribute("stroke", "cyan");
+          break;
+        case 4:
+          countCycleLines.setAttribute("stroke", "#ff8080");
+          break;
+      }
+    }
     if (settings.logFile != "") {
       logFilesFull.value = settings.logFile;
       
@@ -91,28 +130,85 @@ chart.addEventListener("mousedown", (event) => {
     mouseLeftDown = true;
     startMouseX = mouseX;
     startMouseY = mouseY;
+
+    if (settingsFile.countCycles != 0) {
+      rect = chart.getBoundingClientRect();
+      // position in scaleMaxV scale, not screen pixels. When chart is zoomed in vertically, it does not change its scale.
+      mouseInChartY = (event.clientY - rect.top) / rect.height * scaleMaxV;
+
+      minDiff = 5 * scaleMaxV / rect.height;
+      if (mouseInChartY <= countCycleLowY + minDiff && mouseInChartY >= countCycleLowY - minDiff) {
+        moveCountStartLowY = mouseInChartY;
+        countCycleStartLowY = countCycleLowY;
+        infoBox.innerHTML = "Low threshold: " + settingsFile.countCycleLow + " V";
+      }
+      else if (mouseInChartY <= countCycleHighY + minDiff && mouseInChartY >= countCycleHighY - minDiff) {
+        moveCountStartHighY = mouseInChartY;
+        countCycleStartHighY = countCycleHighY;
+        infoBox.innerHTML = "High threshold: " + settingsFile.countCycleHigh + " V";
+      }
+      else {
+        zoomRectStartX = mouseX;
+        zoomRectStartY = mouseY;
+      }
+
+      if (moveCountStartLowY != -1 || moveCountStartHighY != -1) {
+        infoBoxToUpRight();
+        crosshair.setAttribute("d", "");
+      }
+    }
   }
   else if (event.button == 2) {
     mouseRightDown = true;
     startMouseX = mouseX;
     startMouseY = mouseY;
   }
+  // disables the drag-and-drop behaviour
+  event.preventDefault();
 });
 
 chart.addEventListener("mousemove", (event) => {
   if (resizeMouseLeftDown) {
     return;
   }
-  if (mouseLeftDown) {
-    endMouseX = event.clientX;
-    endMouseY = event.clientY;
+  endMouseX = event.clientX;
+  endMouseY = event.clientY;
+  rect = chart.getBoundingClientRect();
 
-    if (!(startMouseX == endMouseX || startMouseY == endMouseY)) {
+  if (mouseLeftDown) {
+    mouseInChartY = (event.clientY - rect.top) / rect.height * scaleMaxV;
+
+    if (moveCountStartLowY != -1) {
+      if (countCycleStartLowY + mouseInChartY - moveCountStartLowY > countCycleHighY) {
+        countCycleLowY = countCycleStartLowY + mouseInChartY - moveCountStartLowY;
+        if (countCycleLowY > scaleMaxV - 2) {
+          countCycleLowY = scaleMaxV - 2;
+        }
+        settingsFile.countCycleLow = round((scaleMaxV - countCycleLowY) / scaleMaxV * (maxV - minV) + minV, 3);
+        infoBox.innerHTML = "Low threshold: " + settingsFile.countCycleLow + " V";
+      } 
+    }
+    else if (moveCountStartHighY != -1) {
+      if (countCycleStartHighY + mouseInChartY - moveCountStartHighY < countCycleLowY) {
+        countCycleHighY = countCycleStartHighY + mouseInChartY - moveCountStartHighY;
+        if (countCycleLowY < 2) {
+          countCycleLowY = 2;
+        }
+        settingsFile.countCycleHigh = round((scaleMaxV - countCycleHighY) / scaleMaxV * (maxV - minV) + minV, 3);
+        infoBox.innerHTML = "High threshold: " + settingsFile.countCycleHigh + " V";
+      }
+    }
+    else if (!(endMouseX == zoomRectStartX || endMouseY == zoomRectStartY)) {
       drawZoomRect();
+    }
+
+    if (moveCountStartLowY != -1 || moveCountStartHighY != -1) {
+      countCycleLines.setAttribute("d", "M 0 " + (maxV - settingsFile.countCycleLow) / (maxV - minV) * scaleMaxV + " H " + scaleMaxH + " M 0 " + (maxV - settingsFile.countCycleHigh) / (maxV - minV) * scaleMaxV + " H " + scaleMaxH);
+      infoBoxToUpRight();
     }
   }
   if (mouseRightDown) {
-    diffX = event.clientX - mouseX;
+    diffX = endMouseX - mouseX;
     if (diffX < 0) {
       if (chartDiv.scrollLeft < chart.clientWidth - chartDiv.clientWidth) {
         if (diffX < chartDiv.scrollLeft - (chart.clientWidth - chartDiv.clientWidth)) {
@@ -140,8 +236,8 @@ chart.addEventListener("mousemove", (event) => {
     updateCrosshair();
   }
   
-  mouseX = event.clientX;
-  mouseY = event.clientY;
+  mouseX = endMouseX;
+  mouseY = endMouseY;
 });
 
 // mousemove will fire once after mouseup, restoring crosshair and info box if a zoom rectangle was dragged. Setting info box display to none is not necessary.
@@ -149,6 +245,7 @@ chart.addEventListener("mouseup", (event) => {
   if (event.button == 0 && mouseLeftDown) {
     mouseLeftDown = false;
     zoomRect.setAttribute("d", "");
+    infoBox.style.display = "none";
 
     // Zoom in max if one point is clicked
     if (mouseX == startMouseX && mouseY == startMouseY) {
@@ -160,7 +257,19 @@ chart.addEventListener("mouseup", (event) => {
       saveSettings();  
       updateViewBox();
     }
-    else if (!(mouseX == startMouseX || mouseY == startMouseY)) {
+    else if (moveCountStartLowY != -1) {
+      moveCountStartLowY = -1;
+      saveSettings();
+      countCycles();
+    }
+    else if (moveCountStartHighY != -1) {
+      moveCountStartHighY = -1;
+      saveSettings();
+      countCycles();
+    }
+    else if (!(mouseX == zoomRectStartX || mouseY == zoomRectStartY)) {
+      zoomRectStartX = -1;
+      zoomRectStartY = -1;
       finishZoomRect();
     }
   }
@@ -186,8 +295,62 @@ chart.addEventListener("mouseup", (event) => {
 chart.addEventListener("mouseleave", (event) => {
   mouseRightDown = false;
   crosshair.setAttribute("d", "");
+  if (!mouseLeftDown) {
+    infoBox.style.display = "none";
+  }
   event.preventDefault();
 });
+
+function bringWithinRange() {
+  changed = false;
+  if (settingsFile.countCycleLow < minV + (maxV - minV) * 0.01) {
+    settingsFile.countCycleLow = round(minV + (maxV - minV) * 0.01, 3);
+    if (settingsFile.countCycleHigh < settingsFile.countCycleLow) {
+      settingsFile.countCycleHigh = round(minV + (maxV - minV) * 0.02, 3);
+    }
+    changed = true;
+  }
+  if (settingsFile.countCycleHigh > maxV - (maxV - minV) * 0.01) {
+    settingsFile.countCycleHigh = round(maxV - (maxV - minV) * 0.01, 3);
+    if (settingsFile.countCycleLow > settingsFile.countCycleHigh) {
+      settingsFile.countCycleLow = round(maxV - (maxV - minV) * 0.02, 3);
+    }
+    changed = true;
+  }
+  return changed;
+}
+
+function countCycles() {
+  // console.log("counting cycles between indexes " + valuesIndexStart + " " + valuesIndexEnd)
+
+  channel = settingsFile.countCycles;
+  low = settingsFile.countCycleLow;
+  high = settingsFile.countCycleHigh;
+
+  isLow = false
+  isHigh = false
+  switchCount = 0
+
+  for (i = valuesIndexStart; i <= valuesIndexEnd; i++) {
+    voltage = all_values[i][channel];
+    if (voltage < low) {
+      isLow = true;
+      if (isHigh) {
+        isHigh = false;
+        switchCount++;
+      }
+    }
+    else if (voltage > high) {
+      isHigh = true;
+      if (isLow) {
+        isLow = false;
+        switchCount++;
+      }
+    }
+  }
+  cycles = round(switchCount / 2);
+  cycleResult.innerHTML = "Cycles: " + cycles + "<br />Frequency: " + round(cycles * chart.clientWidth / chartDiv.clientWidth * 1000000 / maxH);
+}
 
 function drawZoomRect(startX, startY, endX, endY, rectLeft, rectWidth) {
   infoBox.style.display = "block";
@@ -270,108 +433,35 @@ function drawZoomRect(startX, startY, endX, endY, rectLeft, rectWidth) {
   // approximate indices, due to the time being uneven between measurements. 
   // = round(([left/right]MouseX - rect.left) / rect.width can be both 0, 1 and in between, so it needs to be multiplied by ([count of elements] - 1), which scaleMaxH is.
   // Example: elements: 0 1 2 3, scaleMaxH 3
-  valuesIndexStart = round((leftMouseX - rect.left) / rect.width * scaleMaxH);
-  valuesIndexEnd = round((rightMouseX - rect.left) / rect.width * scaleMaxH);
-  indexTimeAtCursorLeft = all_values[valuesIndexStart][0]
-  indexTimeAtCursorRight = all_values[valuesIndexEnd][0]
+  cursorLeft = timeAtCursorLeft / maxH;
+  cursorRight = timeAtCursorRight / maxH;
+  [valuesIndexStartLocal, valuesIndexEndLocal] = getIndicesAtStartEnd(cursorLeft, cursorRight);
 
-  // find the exact index
-  i = 0;
-  if (timeAtCursorLeft < indexTimeAtCursorLeft) {
-    diff = indexTimeAtCursorLeft - timeAtCursorLeft; 
-    for (i = valuesIndexStart - 1; i >= 0; i--) {
-      newDiff = all_values[i][0] - timeAtCursorLeft;
-      if (Math.abs(newDiff) > diff) {
-        i++;
-        break;
-      }
-      diff = newDiff;
-    }
-    // the first element in the array is the closest, loop finished with subtracting -1 from i.
-    if (i == -1) i = 0;
-    valuesIndexStart = i;
-  }
-  else if (timeAtCursorLeft > indexTimeAtCursorLeft) {
-    diff = timeAtCursorLeft - indexTimeAtCursorLeft; 
-    for (i = valuesIndexStart + 1; i <= all_values.length - 1; i++) {
-      newDiff = timeAtCursorLeft - all_values[i][0];
-      if (Math.abs(newDiff) > diff) {
-        i--;
-        break;
-      }
-      diff = newDiff;
-    }
-    if (i == all_values.length) i--;
-    valuesIndexStart = i;
-  }
-
-  if (timeAtCursorRight < indexTimeAtCursorRight) {
-    diff = indexTimeAtCursorRight - timeAtCursorRight; 
-    for (i = valuesIndexEnd - 1; i >= 0; i--) {
-      newDiff = all_values[i][0] - timeAtCursorRight;
-      if (Math.abs(newDiff) > diff) {
-        i++;
-        break;
-      }
-      diff = newDiff;
-    }
-    if (i == -1) i = 0;
-    valuesIndexEnd = i;
-  }
-  else if (timeAtCursorRight > indexTimeAtCursorRight) {
-    diff = timeAtCursorRight - indexTimeAtCursorRight; 
-    for (i = valuesIndexEnd + 1; i <= all_values.length - 1; i++) {
-      newDiff = timeAtCursorRight - all_values[i][0];
-      if (Math.abs(newDiff) > diff) {
-        i--;
-        break;
-      }
-      diff = newDiff;
-    }
-    if (i == all_values.length) i--;
-    valuesIndexEnd = i;
-  }
-
-  indexTimeAtCursorLeft = all_values[valuesIndexStart][0]
-  indexTimeAtCursorRight = all_values[valuesIndexEnd][0]
+  indexTimeAtCursorLeft = all_values[valuesIndexStartLocal][0]
+  indexTimeAtCursorRight = all_values[valuesIndexEndLocal][0]
 
   ch1sum = 0;
   ch2sum = 0;
   ch3sum = 0;
   ch4sum = 0;
 
-  for(i = valuesIndexStart; i <= valuesIndexEnd; i++) {
+  for(i = valuesIndexStartLocal; i <= valuesIndexEndLocal; i++) {
     ch1sum += all_values[i][1];
     ch2sum += all_values[i][2];
     ch3sum += all_values[i][3];
     ch4sum += all_values[i][4];
   }
 
-  count = valuesIndexEnd - valuesIndexStart + 1;
+  count = valuesIndexEndLocal - valuesIndexStartLocal + 1;
 
-  // console.log("timeAtCursorLeft " + round(timeAtCursorLeft, 0).toLocaleString('en-US') + " timeAtCursorRight " + round(timeAtCursorRight, 0).toLocaleString('en-US') + " leftMouseX " + leftMouseX + " rightMouseX " + rightMouseX + " rect.left " + rect.left + " rect.width " + rect.width + " maxH " + maxH + " count " + all_values.length + " indexStart " + valuesIndexStart + " indexEnd " + valuesIndexEnd)
-
-  infoBox.innerHTML = parseInt(timeAtCursorLeft).toLocaleString('en-US') + " - " + parseInt(timeAtCursorRight).toLocaleString('en-US') + " &micro;s<br />" +
+  infoBox.innerHTML = parseFloat(indexTimeAtCursorLeft).toLocaleString('en-US') + " - " + parseFloat(indexTimeAtCursorRight).toLocaleString('en-US') + " &micro;s<br />" +
   round(voltageAtCursorUp, 3) + " - " + round(voltageAtCursorDown, 3) + " V<br />" +
   "<span class=\"ch1\">" + round(ch1sum / count, 3) + "</span><br />" + 
   "<span class=\"ch2\">" + round(ch2sum / count, 3) + "</span><br />" +
   "<span class=\"ch3\">" + round(ch3sum / count, 3) + "</span><br />" + 
   "<span class=\"ch4\">" + round(ch4sum / count, 3) + "</span>";
 
-  infoBox.style.display = "block";
-  if (endMouseX + infoBox.offsetWidth + 10 > chartDiv.clientWidth) {
-    infoBox.style.left = (endMouseX - (infoBox.offsetWidth + 10)) + "px";
-  }
-  else {
-    infoBox.style.left = (endMouseX + 10) + "px";
-  }
-
-  if (endMouseY - rect.top < infoBox.offsetHeight + 10) {
-    infoBox.style.top = (mouseY + 10) + "px";
-  }
-  else {
-    infoBox.style.top = (mouseY - (infoBox.offsetHeight + 10)) + "px";
-  }
+  infoBoxToUpRight();
 }
 
 function finishZoomRect() {
@@ -386,14 +476,15 @@ function finishZoomRect() {
   zoomLevel.value = round(settingsFile.zoomState, 3);
   saveSettings();  
   updateViewBox();
+
 }
 
 function updateCrosshair() {
   const rect = chart.getBoundingClientRect();
-  const x = mouseX - rect.left;
-  const y = mouseY - rect.top;
+  const x = endMouseX - rect.left;
+  const y = endMouseY - rect.top;
 
-  if (mouseX == 0 && mouseY == 0) return; // at startup when the page automatically scrolls to saved position
+  if (endMouseX == 0 && endMouseY == 0) return; // at startup when the page automatically scrolls to saved position
 
   lineX = round(x / rect.width * scaleMaxH);
   lineY = round(y / rect.height * scaleMaxV); 
@@ -443,19 +534,46 @@ function updateCrosshair() {
   "<span class=\"ch3\">" + round(all_values[valuesIndex][3], 3) + "</span><br />" + 
   "<span class=\"ch4\">" + round(all_values[valuesIndex][4], 3) + "</span>";
 
+  infoBoxToUpLeft();
+}
+
+function infoBoxToUpLeft() {
+  const rect = chartDiv.getBoundingClientRect();
+  const y = endMouseY - rect.top;
+
   infoBox.style.display = "block";
-  if (mouseX < infoBox.offsetWidth + 10) {
-    infoBox.style.left = (mouseX + 10) + "px";
+  if (endMouseX < infoBox.offsetWidth + 10) {
+    infoBox.style.left = (endMouseX + 10) + "px";
   }
   else {
-    infoBox.style.left = (mouseX - (infoBox.offsetWidth + 10)) + "px";
+    infoBox.style.left = (endMouseX - (infoBox.offsetWidth + 10)) + "px";
   }
 
   if (y < infoBox.offsetHeight + 10) {
-    infoBox.style.top = (mouseY + 10) + "px";
+    infoBox.style.top = (endMouseY + 10) + "px";
   }
   else {
-    infoBox.style.top = (mouseY - (infoBox.offsetHeight + 10)) + "px";
+    infoBox.style.top = (endMouseY - (infoBox.offsetHeight + 10)) + "px";
+  }
+}
+
+function infoBoxToUpRight() {
+  const rect = chartDiv.getBoundingClientRect();
+  const y = endMouseY - rect.top;
+
+  infoBox.style.display = "block";
+  if (endMouseX + infoBox.offsetWidth + 10 > chartDiv.clientWidth) {
+    infoBox.style.left = (endMouseX - (infoBox.offsetWidth + 10)) + "px";
+  }
+  else {
+    infoBox.style.left = (endMouseX + 10) + "px";
+  }
+
+  if (y < infoBox.offsetHeight + 10) {
+    infoBox.style.top = (endMouseY + 10) + "px";
+  }
+  else {
+    infoBox.style.top = (endMouseY - (infoBox.offsetHeight + 10)) + "px";
   }
 }
 
@@ -475,6 +593,12 @@ chartDiv.addEventListener("scroll", (event) => {
 function updateScroll() {
   updateCrosshair()
   settingsFile.midScroll = (chartDiv.scrollLeft + chartDiv.clientWidth / 2) / chart.clientWidth;
+
+  [valuesIndexStart, valuesIndexEnd] = getIndicesAtStartEnd(chartDiv.scrollLeft / chart.clientWidth, (chartDiv.scrollLeft + chartDiv.clientWidth) / chart.clientWidth);
+  if (settingsFile.countCycles != 0) {
+    countCycles();
+  }
+
   saveSettings();
 }
 
@@ -494,9 +618,9 @@ document.body.addEventListener('mousedown', (event) => {
   if (event.target == resizeColumn && event.button == 0) {
     resizeMouseLeftDown = true;
     // hide crosshair, so it does not get misplaced
-    document.getElementById("crosshair").setAttribute("d", "");
+    crosshair.setAttribute("d", "");
     infoBox.style.display = "none";
-    // disabled the drag-and-drop behaviour
+    // disables the drag-and-drop behaviour
     event.preventDefault();
   }
 });
@@ -527,7 +651,17 @@ document.body.addEventListener('mouseup', (event) => {
     zoomRect.setAttribute("d", "");
     infoBox.style.display = "none";
 
-    if (!(mouseX == startMouseX || mouseY == startMouseY)) {
+    if (moveCountStartLowY != -1) {
+      moveCountStartLowY = -1;
+      saveSettings();
+      countCycles();
+    }
+    else if (moveCountStartHighY != -1) {
+      moveCountStartHighY = -1;
+      saveSettings();
+      countCycles();
+    }
+    else if (!(mouseX == startMouseX || mouseY == startMouseY)) {
       finishZoomRect();
     }
   }
@@ -537,7 +671,23 @@ document.body.addEventListener('mouseleave', (event) => {
   resizeMouseLeftDown = false;
   mouseLeftDown = false;
   zoomRect.setAttribute("d", "");
-  // infoBox.style.display = "none";
+  infoBox.style.display = "none";
+
+  // restore count cycle line position
+  if (moveCountStartLowY != -1) {
+      countCycleLowY = countCycleStartLowY;
+      settingsFile.countCycleLow = round((scaleMaxV - countCycleLowY) / scaleMaxV * (maxV - minV) + minV, 3);
+  }
+  else if (moveCountStartHighY != -1) {
+    countCycleHighY = countCycleStartHighY;
+    settingsFile.countCycleHigh = round((scaleMaxV - countCycleHighY) / scaleMaxV * (maxV - minV) + minV, 3);
+  }
+
+  if (moveCountStartLowY != -1 || moveCountStartHighY != -1) {
+    countCycleLines.setAttribute("d", "M 0 " + (maxV - settingsFile.countCycleLow) / (maxV - minV) * scaleMaxV + " H " + scaleMaxH + " M 0 " + (maxV - settingsFile.countCycleHigh) / (maxV - minV) * scaleMaxV + " H " + scaleMaxH);
+    moveCountStartLowY = -1;
+    moveCountStartHighY = -1;
+  }
 });
 
 logFilesFull.addEventListener('change', (event) => {
@@ -548,10 +698,15 @@ logFilesFull.addEventListener('change', (event) => {
 
 function getData() {
   saveSettings();
+  helpTextLayer.style.display = "none";
+  helpButton.value = "Help";
 
   fetch('new logs/' + settingsFile.logFile)
   .then(response => response.text())
-  .then(data => updateGraph(data));
+  .then(data => {
+    firstLoad = true;
+    updateGraph(data)
+  });
   loadDescription();
   updateButton.className = "activeButton";
   updateButton.disabled = false;
@@ -618,10 +773,28 @@ function updateDescription() {
   .catch(error => console.error('Error:', error));
 }
 
+helpButton.addEventListener('click', (event) => {
+  console.log(helpTextLayer.style.display);
+  if (helpTextLayer.style.display != "flex") {
+    infoBox.style.display = "none";
+    helpTextLayer.style.display = "flex";
+    helpButton.value = "Close";
+  }
+  else {
+    helpTextLayer.style.display = "none";
+    helpButton.value = "Help";
+  }
+});
+
+helpTextLayer.addEventListener("click", (event) => {
+  helpTextLayer.style.display = "none";
+  helpButton.value = "Help";
+});
+
 function updateGraph(data) {
   limit = 100000;
   scaleMaxH = 0; // chart pixel size at 1x zoom, the number of records in a file
-  scaleMaxV = chartDiv.clientHeight; // height excluding scrollbar
+  scaleMaxV = chartDiv.clientHeight - 10; // height excluding scrollbar
   maxH = 0;
   minV = 100;
   maxV = 0;
@@ -631,12 +804,12 @@ function updateGraph(data) {
   arr.pop();
   arr.forEach((line) => {
     values = line.split(" ");
-    all_values.push([parseInt(values[0]), parseFloat(values[1]), parseFloat(values[2]), parseFloat(values[3]), parseFloat(values[4])]);
-    timestamp = values[0]
-    voltage1 = values[1]
-    voltage2 = values[2]
-    voltage3 = values[3]
-    voltage4 = values[4]
+    all_values.push([parseFloat(values[0]), parseFloat(values[1]), parseFloat(values[2]), parseFloat(values[3]), parseFloat(values[4])]);
+    timestamp = parseFloat(values[0]);
+    voltage1 = parseFloat(values[1]);
+    voltage2 = parseFloat(values[2]);
+    voltage3 = parseFloat(values[3]);
+    voltage4 = parseFloat(values[4]);
     if (voltage1 > maxV)
         maxV = voltage1
     if (voltage1 < minV)
@@ -655,7 +828,7 @@ function updateGraph(data) {
         minV = voltage4
   });
 
-  maxH = parseInt(timestamp);
+  maxH = timestamp;
   scaleMaxH = arr.length - 1;
 
   console.log("Time: " + maxH + " MinV: " + minV + " MaxV: " + maxV + " count: " + (arr.length - 1));
@@ -700,7 +873,88 @@ function updateGraph(data) {
   document.getElementById("line3").setAttribute("d", path3);
   document.getElementById("line4").setAttribute("d", path4);
 
+  if (bringWithinRange()) {
+    saveSettings();
+  }
+  countCycleLines.setAttribute("d", "M 0 " + (maxV - settingsFile.countCycleLow) / (maxV - minV) * scaleMaxV + " H " + scaleMaxH + " M 0 " + (maxV - settingsFile.countCycleHigh) / (maxV - minV) * scaleMaxV + " H " + scaleMaxH);
+  countCycleLowY = (maxV - settingsFile.countCycleLow) / (maxV - minV) * scaleMaxV
+  countCycleHighY = (maxV - settingsFile.countCycleHigh) / (maxV - minV) * scaleMaxV;
+
   updateViewBox();
+
+  [valuesIndexStart, valuesIndexEnd] = getIndicesAtStartEnd(chartDiv.scrollLeft / chart.clientWidth, (chartDiv.scrollLeft + chartDiv.clientWidth) / chart.clientWidth);
+
+  if (settingsFile.countCycles != 0) {
+    countCycles();
+  }
+}
+
+function getIndicesAtStartEnd(start, end) { // parameters are fractions of 1, which represents the total width of the chart
+  var timeAtCursorLeft = start * maxH;
+  var timeAtCursorRight = end * maxH;
+  var valuesIndexStart = round(start * scaleMaxH);
+  var valuesIndexEnd = round(end * scaleMaxH);
+  var indexTimeAtCursorLeft = all_values[valuesIndexStart][0];
+  var indexTimeAtCursorRight = all_values[valuesIndexEnd][0];
+  
+  // find the exact index
+  i = 0;
+  if (timeAtCursorLeft < indexTimeAtCursorLeft) {
+    diff = indexTimeAtCursorLeft - timeAtCursorLeft; 
+    for (i = valuesIndexStart - 1; i >= 0; i--) {
+      newDiff = all_values[i][0] - timeAtCursorLeft;
+      if (Math.abs(newDiff) > diff) {
+        i++;
+        break;
+      }
+      diff = newDiff;
+    }
+    // the first element in the array is the closest, loop finished with subtracting -1 from i.
+    if (i == -1) i = 0;
+    valuesIndexStart = i;
+  }
+  else if (timeAtCursorLeft > indexTimeAtCursorLeft) {
+    diff = timeAtCursorLeft - indexTimeAtCursorLeft; 
+    for (i = valuesIndexStart + 1; i <= all_values.length - 1; i++) {
+      newDiff = timeAtCursorLeft - all_values[i][0];
+      if (Math.abs(newDiff) > diff) {
+        i--;
+        break;
+      }
+      diff = newDiff;
+    }
+    if (i == all_values.length) i--;
+    valuesIndexStart = i;
+  }
+
+  if (timeAtCursorRight < indexTimeAtCursorRight) {
+    diff = indexTimeAtCursorRight - timeAtCursorRight; 
+    for (i = valuesIndexEnd - 1; i >= 0; i--) {
+      newDiff = all_values[i][0] - timeAtCursorRight;
+      if (Math.abs(newDiff) > diff) {
+        i++;
+        break;
+      }
+      diff = newDiff;
+    }
+    if (i == -1) i = 0;
+    valuesIndexEnd = i;
+  }
+  else if (timeAtCursorRight > indexTimeAtCursorRight) {
+    diff = timeAtCursorRight - indexTimeAtCursorRight; 
+    for (i = valuesIndexEnd + 1; i <= all_values.length - 1; i++) {
+      newDiff = timeAtCursorRight - all_values[i][0];
+      if (Math.abs(newDiff) > diff) {
+        i--;
+        break;
+      }
+      diff = newDiff;
+    }
+    if (i == all_values.length) i--;
+    valuesIndexEnd = i;
+  }
+
+  return [valuesIndexStart, valuesIndexEnd];
 }
 
 function updateViewBox() {
@@ -711,6 +965,13 @@ function updateViewBox() {
   }
   chart.style.width = scaleMaxH * settingsFile.zoomState + "px";  
   chartDiv.scrollLeft = settingsFile.midScroll * chart.clientWidth - chartDiv.clientWidth / 2;
+
+  // scroll event wil update cycle counts
+  /*[valuesIndexStart, valuesIndexEnd] = getIndicesAtStartEnd(chartDiv.scrollLeft / chart.clientWidth, (chartDiv.scrollLeft + chartDiv.clientWidth) / chart.clientWidth);
+  if (settingsFile.countCycles != 0) {
+    clearTimeout(timeout4ID);
+    timeout4ID = setTimeout(countCycles, 1000);
+  }*/
 
   // scroll event will not fire
   if (firstLoad && chartDiv.scrollLeft == 0) {
@@ -843,27 +1104,80 @@ function showHideLine(num, event) {
   if (line.style.display === 'none') {
     line.style.display = 'inline'
     button.style.opacity = 1;
+    switch (num) {
+      case 1:
+        settingsFile.yellow = true;
+        break;
+      case 2:
+        settingsFile.green = true;
+        break;
+      case 3:
+        settingsFile.blue = true;
+        break;
+      case 4:
+        settingsFile.red = true;
+        break;
+    }
   }
   else {
     line.style.display = 'none'
     button.style.opacity = 0.5;
+    switch (num) {
+      case 1:
+        settingsFile.yellow = false;
+        break;
+      case 2:
+        settingsFile.green = false;
+        break;
+      case 3:
+        settingsFile.blue = false;
+        break;
+      case 4:
+        settingsFile.red = false;
+        break;
+    }
   }
+  saveSettings();
+}
 
-  switch (num) {
-    case 1:
-      settingsFile.yellow = !settingsFile.yellow;
-      break;
-    case 2:
-      settingsFile.green = !settingsFile.green;
-      break;
-    case 3:
-      settingsFile.blue = !settingsFile.blue;
-      break;
-    case 4:
-      settingsFile.red = !settingsFile.red;
-      break;
+function showHideCycles(num, event) {
+  console.log("showhide cycles")
+  if (settingsFile.countCycles == num) {
+    var button = document.getElementById("button" + (num + 4));
+    button.style.opacity = 0.5;
+    countCycleLines.style.display = "none";
+    cycleResult.style.display = "none"
+    num = 0;
+    settingsFile.countCycles = num;
   }
-
+  else {
+    var button;
+    if (settingsFile.countCycles != 0) {
+      button = document.getElementById("button" + (settingsFile.countCycles + 4));
+      button.style.opacity = 0.5;
+    }
+    button = document.getElementById("button" + (num + 4));
+    button.style.opacity = 1;
+    countCycleLines.style.display = "inline";
+    switch(num) {
+      case 1:
+        countCycleLines.setAttribute("stroke", "yellow");
+        break;
+      case 2:
+        countCycleLines.setAttribute("stroke", "lime");
+        break;
+      case 3:
+        countCycleLines.setAttribute("stroke", "cyan");
+        break;
+      case 4:
+        countCycleLines.setAttribute("stroke", "#ff8080");
+        break;
+    }
+    settingsFile.countCycles = num;
+    cycleResult.style.display = "block";
+    console.log("count cycles");
+    countCycles();
+  }
   saveSettings();
 }
 
