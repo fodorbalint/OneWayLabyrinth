@@ -1,13 +1,13 @@
 {
-    "zoomState": 2,
-    "midScroll": 0.6054117815270231,
+    "zoomState": 1.0263162364614127,
+    "midScroll": 0.731890270038577,
     "yellow": true,
     "green": true,
     "blue": true,
     "red": true,
     "countCycles": 2,
-    "countCycleLow": 1.703,
-    "countCycleHigh": 1.817,
-    "logFile": "voltage4_log_619.txt",
+    "countCycleLow": 2.121,
+    "countCycleHigh": 2.197,
+    "logFile": "voltage4_log_1165.txt",
     "listColumnWidth": 411
 }

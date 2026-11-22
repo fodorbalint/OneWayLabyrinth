@@ -792,7 +792,7 @@ helpTextLayer.addEventListener("click", (event) => {
 });
 
 function updateGraph(data) {
-  limit = 100000;
+  limit = 500000;
   scaleMaxH = 0; // chart pixel size at 1x zoom, the number of records in a file
   scaleMaxV = chartDiv.clientHeight - 10; // height excluding scrollbar
   maxH = 0;

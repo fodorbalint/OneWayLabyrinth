@@ -334,7 +334,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               }
           }
 
-          rsort($results);
+          natsort($results);
+          $results = array_reverse($results);
+          
           foreach ($results as $file) {
               $num0 = str_replace(".txt", "", str_replace("voltage4_log_", "", $file));
 

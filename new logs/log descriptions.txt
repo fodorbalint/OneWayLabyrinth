@@ -594,3 +594,520 @@
 617: PWM reference capacitor replaced from 6.8n to 15n. 8 V
 618: 33n
 619: Output capacitor replaced from 940 uF to 470 uF
+620: PicoScope. Load 50 ohm. Oscillator, PWM reference, output 21.5 V max. Ground at Fuse -.
+621: Oscillator, supply 24 V. (PWM reference unaffected by probe.)
+622: 20 V, channel 2: PWM reference
+623: 18 V
+624: 10.5 V
+625: 8 V
+626: 5 V
+627: Oscillator, oscillator reference at 20 V
+628: No-load
+629: 40 kHz load
+630: No-load
+631: 50 kHz load
+632: No-load
+633: 23.2 V Oscillator, MOSFET gate
+634: 20 kHz 4.7 ohm 8 V. Oscillator, PWM reference, 1/11 output (same as 619)
+635: 10 kHz
+637: 6 kHz
+636: 7.5 kHz
+638: 5.8 kHz
+639: 5 kHz
+640: 8 ohm
+641: 12 ohm
+642: 18 ohm
+643: 20 ohm
+644: 12 V
+645: 16 V
+646: 18.6 V runaway starts
+647: 22 V 50 ohm
+648: 16 V
+649: 12 V
+650: Output capacitor replaced from 470 to 100 uF
+651: 15 V
+652: 10 kHz
+653: Rippling starts at 16.3 kHz
+654: 20 kHz
+655: 20 V
+656: PWM reference capacitor replaced from 33n to 15n
+657: 22 V
+658: 16 V
+659: PWM reference capacitor replaced from 15n to 6.8n
+660: Output capacitor replaced from 100u to 68u
+661: 22.4 V max
+662: 22 -> 21 V load connect
+663: 16 V
+664: 12 V
+665: 8 V
+666: 5 V
+667: 20 ohm 18.5 V max
+668: 16 V
+669: 12 V
+670: 8 V
+671: 5.1 V
+672: 4.7 ohm 9.4 V max
+673: 8 V noisy
+674: 6 V
+675: 4.7 ohm 8 V 7.5 kHz
+676: PWM reference capacitor replaced from 6.8n to 15n
+677: 20 kHz, 9.2 V max
+678: 8 V
+679: 6 V
+680: Output capacitor replaced from 68u to 470u. 9.3 V max. 
+681: 8 V
+682: 6 V
+683: SMD v2 board. MCP6022 version. 10 kHz, 23 V max at 50 ohm. Input capacitor 1000u, output 470u. Ground on output -.
+684: 20 V
+685: 16 V
+686: 12 V
+687: 8 V
+688: 5 V
+689: 3.78 V min (TL431 needs 5.81 V before the 5.1k resistor to produce 2.49 V.)
+690: 5.14 V min after replacing TL431 series resistor from 5.1k to 2k
+691: 30.1 V unloaded max
+692: 5.14 V unloaded min
+693: 19.7 V max at 20 ohm
+694: 16 V
+695: 12 V
+696: 8 V
+697: 5.19 V min
+698: 8 ohm 14 V max
+699: 12 V
+700: 10 V
+701: 8 V
+702: 6 V
+703: 5.3 V min
+704: 4.7 ohm 10.3 V max
+705: 9 V
+706: 8 V
+707: 7 V
+708: 6 V
+709: 5.51 V min
+710: TLV3202 unit, 31.6 V max no-load
+711: 50 ohm 24.9 V max (after soldering TLV1824 pin 6: voltage divider)
+712: 20 kHz 24.9 V
+713: 40 kHz (around) 26.7 V
+714: Max frequency (around 50 kHz), 27.9 V
+715: 27.5 V oscillator, PWM reference, input, supply 
+716: 20 mOhm placed on output capacitor negative side, MCP6022 version. Oscillator, PWM reference, output capacitor side, board side. 23.4 V max at 50 ohm, 10 kHz. Ground on input -.
+717: Channel 3: voltage across shunt
+718: Measurement polarity reversed.
+719: 4.7 ohm 10.6 V, original measurement polarity
+720: 20 kHz, 10.8 V
+721: Testing efficiency at max voltage setting, TLV3202 unit, 10.15 kOhm (maximum) timing resistor (actual 11k), 5 kHz, 50.9 ohm load. Input, 1/11 output, current on 100 mOhm. In 2.933 V * 4.35 A = 12.76 W, out (22.44 V)^2 / 50.9 = 9.893 W, efficiency 77.53 %.
+722: 10 kHz, 5.05k timing resistor. In 3.207 V * 3.45 A = 11.064 W, out (21.857 V)^2 / 50.9 = 9.386 W, efficiency 84.83 %.
+723: 20 kHz, 2.5k timing resistor. In 3.211 V * 3.45 A = 11.078 W, out (21.989 V)^2 / 50.9 = 9.499 W, efficiency 85.75 %.
+724: 40 kHz, 1.25k timing resistor. In 3.109 V * 3.7 A = 11.503 W, out (22.286 V)^2 / 50.9 = 9.758 W, efficiency 84.83 %.
+725: 50 kHz, 1k timing resistor. In 2.888 V * 4.77 A = 13.776 W, out (23.65 V)^2 / 50.9 = 10.989 W, efficiency 79.77 %.
+726: 20 V output set, 5 kHz
+727: 10 kHz
+728: 20 kHz
+729: 40 kHz
+730: 50 kHz
+731: 20 kHz 20 V oscillator, PWM reference, supply, input, ground on input -
+732: 270 uF added to supply
+733: 16 V
+734: 12 V
+735: 8 V
+736: 5 V
+737: 50 kHz no-load 29.9 V. Oscillator, PWM reference, supply 
+738: Load 29.7 V.
+739: 20 kHz 25.2 V oscillator, PWM reference, supply, 1/11 output 
+740: MCP6022 module, 22.7 V
+741: TLV3202 module, 20 V 20 kHz 0.2 V load - no-load difference 
+742: 55 kHz, difference 0.2 V
+743: 80 kHz, difference 0.13 V
+744: 20 kHz oscillator, comparator output
+745: Gate
+746: 40 kHz comparator output
+747: Gate
+748: 50 kHz comparator output
+749: Gate
+750: Oscillator, PWM reference 29.9 V no-load
+751: 29.7 V load
+752: Comparator output no-load
+753: Gate
+754: Load, comparator output
+755: Gate
+756: MCP6022 unit max frequency, oscillator, comparator output, no-load 30 V
+757: Gate
+758: Load 22 V, comparator output
+759: Gate
+760: Frequency calibration for TLV3202 unit: 3263 ohm = 19909 Hz
+761: 3243 ohm 30 V no-load 20039 Hz
+762: 26 V load 20029 Hz -> 3248 ohm target763: 8 V no-load -> 7.5 V load 3.3 ohm
+763: 8 V no-load -> 7.5 V load 3.3 ohm. Oscillator, PWM reference, input, 1/11 output, ground at input -.
+764: 470u output capacitor added, output 7.63 V
+765: 1500u input capacitor added, output 7.56 V
+766: Channel 4: supply
+767: 10 nF PWM capacitor. Oscillator, PWM reference, input, 1/11 output. 10 V 10 ohm
+768: 25n PWM reference capacitor
+769: 57n
+770: 180k + 47n in series with original 10n PWM capacitor, connected to an external comparator. Comparator output, PWM reference, 47n cap +, input.
+771: 106k from comparator output to PWM reference.
+772: 67k
+773: 100k max voltage setting.12.72 V vs 16.3 V unaffected.
+774: Min voltage setting: 5.1 V
+775: No-load 10.8 V
+776: New setup: 180k + 47n, capacitor + to op-amp +. Output connected to input - (voltage follower), this will connect to PWM reference with a resistor. 10 ohm 5.13 V. Capacitor +, PWM reference, input, 1/11 output. Resistor not connected.
+777: 11k 5.09 V
+778: 4.65k
+779: 11 V
+780: 12 V
+781: > 13 V, instability
+782: Series resistor replaced from 180k to 56k
+783: Series resistor 10k, > 15 V
+784: Capacitor 15n, 16V max
+785: 10 V PWM reference unregulated
+786: Regulated, 9.9 V
+787: 10 V regulated with diode pair, to set a minimum oscillation
+788: No diode pair
+789: Clotho startup. Input, PWM reference, 1/11 output. GND1 = GND2
+790: Power cut
+791: 10 V 10 ohm load connect, double diode. Input, PWM reference, external capacitor, 1/11 output
+792: > 15 V, instability
+793: Channel 3: supply
+794: First method (#770) where comparator output directly controls PWM reference. Max voltage setting. Input, PWM reference, comparator output, 1/11 output. Capacitor + must not be measured to not lower its voltage below PWM reference.
+795: TLV3202 used for comparator instead of MCP6022
+801: 14 V
+800: 4.94 V
+799: Unregulated
+798: Regulated. Input, PWM reference, 56k + 33n capacitor, 1/11 output
+796: Unregulated, input, PWM reference, pull down, pull-up signal
+797: Regulated
+802: 15 V max
+803: 15 V -> 14.55 V load connect
+804: Capacitor replaced from 33n to 15n
+805: 10 -> 9.7 V load connect
+806: Capacitor replaced from 15n to 6.8n
+807: 50 ohm 21 V load connect
+808: 2.2 ohm 7.3 V max
+809: 1.1 ohm 4.85 V max
+810: Reference averager circuit. 10 ohm 10 V, MCP6022 used. Pull-down signal, reference, average, pull-up signal
+811: TLV3202. No-load voltage 16.8 V
+812: 100k + 33n startup capacitor. Startup comparator is TL3201. Signal, reference, average, capacitor
+813: 10 V 10 ohm load connect, reference unregulated. Output, PWM reference, slow average, fast average
+814: Load disconnect
+815: Regulated, load connect.
+816: Load disconnect
+817: Oscillation. 28 V no load
+818: 18 V load connect 50 ohm. Slow average, reference, pull-up signal, pull-down signal
+819: Channel 1: fast average. Measuring this fixes the issue.
+820: Unregulated
+821: Channel 1: error comparator output 28 V no load
+822: Channel 1: 1/11 output
+823: Channel 3: no pull-up signal, channel 4: no pull-down signal
+824: Slow average, reference, pull-down signal, no pull-down signal. Disconnecting no pull-down signal fixes the issue.
+825: Channel 1: fast average (through 1k resistor)
+826: Slow average, reference, fast average, no pull-down signal
+827: 10 V 10 ohm baseline reference oscillation. Output voltage divided, PWM reference
+828: 150 pF added between out+ and internal voltage divider (across 180k)
+829: 180 pF
+830: 220 pF
+831: 270 pF, ripple suppressed
+832: 330 pF
+833: 390 pF
+834: 470 pF
+835: 560 pF
+836: 680 pF
+837: 830 pF, highest value to suppress rpple
+838: 860 pF
+839: 900 pF
+840: 950 pF
+841: 1010 pF
+842: 4.6 ohm 7.8 V 470 pF, below which there is noise. When no-load is set to 10 V, load drops to 9.1.
+843: Broken MOSFET. PWM output /which should go to 0), reference. MOSFET gate-drain resistance 300 ohm.
+844: 50 ohm 15.14 V. Stabilizing. Fast average, reference, pull-up, pull-down
+845: 15.27 V, oscillation
+846: Fast average, reference, output divider, feedback comparator
+847: 14.43 V stabilizing
+848: 15.4 V oscillation. Channel 4: slow reference
+849: 15.4 V stabilizing. Reference pulled to ground and rail with 3.1M. Fast average, reference, output, feedback comparator
+850: 15.74 V last stabilization
+851: 15.87 V oscillation
+852: 16.48 V, unstable first, then stabilizing. Channel 4: slow average
+853: 16.57 V, stabilizing after 6.8n fast avg replaced to 10n
+854: 2.2n. Stable at 16.9 V, but high constant amplitude
+855: Highest amplitude at 18 V. Voltage drop 0.37 V. Oscillating frequency 345 Hz
+856: 2.2 n replaced to 4.7 n. Oscillation.
+857: No averaging capacitor. 1419 Hz
+858: 1n. 535 Hz
+859: 10 V 10 ohm 660 Hz
+860: No averaging capacitor 1396 Hz
+861: 4.7n fast average, with limit thresholds changed from 43k / 1100k to 100k / 1150k. Voltage drop 0.17 V, frequency 1450 Hz
+862: 6.8n
+863: Averaging capacitor 100k + 6.8n. 10 V 10 ohm 1.5 kHz
+864: Double 6.8n averaging capacitor (to ground and rail) 1.85 kHz
+865: 10 ohm 10 V with threshold set to 30k / 1M. Double 1n with 100k averaging. Lower threshold results in 9 V minimum no-load voltage.
+866: 13.1 V max
+867: Unregulated, 15.1 V max
+868: Limiter 43k, 14.9 V max
+869: Limiter 56k, 15.1 V max
+870: 10 V 10 ohm unregulated baseline, 0.14 V drop
+871: 51k threshold, 0.22 V drop
+872: 14.1 V max
+873: 50 ohm 18 V unregulated baseline, 0.18 V drop
+874: 0.36 V drop
+875: 24.5 V max unregulated
+876: 19.9 V regulated
+877: 24.4 V with 100k limiter
+878: 18 V 0.17 V drop
+879: 10 ohm 15.2 V max
+880: 10 V 0.27 V drop
+881: Assymmetric limiters: top: 51k, bottom 100k. Voltage drop 0.19 V
+882: 15 V max
+883: 50 ohm 18 V 0.17 V drop
+884: 24.2 V max
+885: 30k minimum top limiter required to get as low as 5 V no-load voltage, but bottom limiter is kept at 100k. 18 V 0.16 V drop
+886: 24.2 V max
+887: 10 ohm 10 V 0.17 V drop
+888: 15.2 V max
+889: 51k top limiter 10 V 0.22 V drop (baseline: #870)
+890: 50 ohm 18 V 0.18 V drop
+891: 24.2 V max
+892: 10 ohm 10 V load disconnect
+929: 10 ohm 10 V on 5 V supply. Input (after fuse), supply, reference, output divider
+930: Regulated with 20k limiters, 0.18 V drop
+931: 50 ohm 18 V unregulated
+932: Regulated, 0.13 V drop
+933: 50k limiters, 0.13 V drop
+934: 10 ohm 10 V 0.13 V drop
+935: 5 s supply voltage drop on 2s 2.7 V unaided capacitors
+936: Capacitors aided by a boost converter module.
+937: Constant current effective at 330|1100 ohm, output fluctuating  around 6 V. When 10 V is set, minimum current setting does not drop voltage at 1100 ohm load. Supply, PWM reference, 1/11 output. Ground at GND2.
+938: Output fluctuating around 7.5 V
+939: 50 ohm 100 mA setting. Minimum boosted voltage 5.2 V.
+940: 75 ohm 7.5 V
+941: 100 ohm 9.63 V
+942: 100 ohm 9.8 V
+943: 2s 2.7 V 20 F each (10 F total) charge with 500 mA current limit. Junction, PWM reference, current on 100 mOhm.
+944: Charging empty capacitors
+945: Bottom capacitor internal resistance test by connecting a 1 ohm load
+946: Top capacitor
+893: 10 ohm 10 V baseline. Average, reference, supply, output
+894: Top 10n added to reference
+895: Regulated without top cap (51k top, 100k bottom limiter) 0.02 V increase
+896: Regulated with top cap. 0.06 V increase
+897: 50 ohm 18 V, 0.15 V drop
+898: With top cap
+899: Bottom limiter 30k, no top cap, 22 V max
+900: With top cap
+901: 27k top / 20k bottom limiter, with top cap. No-load comes down to 5 V. Lower top limiter increases minimum 'no-load voltage.
+902: 20k top, 20k bottom limiter 
+947: Capacitor balancer circuit pulse start-up. Power source 5.4 V boost converter. Gate not fed back to power the optoMOS LED. Input, gate, optoMOS, pulse capacitor
+948: Gate feedback
+949: Shutdown at charge end
+950: Unsuccessful startup from 1.18 with ZK-S4 converter
+951: Startup with my boost converter from the same conditions
+952: Overcurrent protection. Gate, charging LED
+953: Startup. Input, gate, pulse LED current on 1k resistor
+954: Equalizer v3. Input, gate, overcurrent signal
+955: Startup. Input, gate, power-on LED, charging LED
+956: Discharge with 10 ohm
+957: Startup
+958: Discharge
+959: Discharge with 25 or 50 ohm
+960: Input, gate, overcurrent signal, signal stored in 1n capacitor with 100k. Gate charge 100k, discharge 110k.
+961: Gate charge 110k, discharge 10k
+962: 2s 2.7V module with lights. Startup. Comparator, gate, L2, junction.
+963: Overcharge cutoff
+964: Power disconnect
+965: Faster overvoltage recovery
+966: Startup from 0.2 V
+967: Simplified circuit, overvoltage cutoff. Comparator, gaste, L1, L2
+968: Boost module v2.2 10 ohm 10 V load connect, 0.03 V drop. Supply, reference, output, input after fuse. Compare #934, #893.
+969: Load disconnect
+970: 50 ohm 16.8 V max at 20 kHz
+971: 22.7 V max at 10 kHz, ch1: oscillator, ch4: supply
+972: Ch1: gate
+973: 5 kHz 28 V max
+974: Ch1: gate
+975: 50% PWM, 20 V
+976: Minimum frequency 4.2 kHz
+977: Unit 2, 16.4 V max at 20 kHz
+978: 23.2 V at 10 kHz
+979: 29.2 V at 5 kHz
+980: 4.2 kHz 20 V
+981: Gate
+982: 10 V 10 ohm at 10 kHz
+983: 4 V 1 ohm
+984: 10 V 10 ohm 1n8 cap across 180k voltage setting resistor. 0.02 V drop
+985: 20 kHz, 0.39 V drop
+986: 180p, 0.13 V drop
+987: Ch1: averaging capacitor, Vdrop 0.13 V instead of 0.02 normal
+988: Half the adjusting resistors. (15k, 12k, 7.5k added)
+989: Normal
+990: Half the averaging resistor (100k added)
+991: Half the adjusting and averaging resistors
+992: 5 V supply, normal
+993: Oscillator, reference, output, supply
+994: Oscillator, oscillator reference 20 kHz
+995: Oscillator, PWM output at 11 V 50 ohm
+996: Oscillator, gate no-load
+997: Load
+998: 16.83 V max. On-time 38.4 / 48.9 us. 78.5 %
+999: Oscillator 1.862, supply 3.619, 51.45%
+1000: Oscillator reference 1.838, supply 3.644. 50.44%
+1001: 82k added palallel to R3, 19.4 V max. 1.8 / 3.592 = 50.1 %
+1002: Gate 81.1 % on
+1003: Oscillator, PWM reference
+1004: 82k + 100k parallel to R3. 26.5 V
+1005: 47k || 10k = 8.24k 26.2 V
+1006: Unit 2, 22.1 V
+1007: 22k || 10k = 6.875k 24 V. On-time 37.02 / 42.19 us. 87.7 %
+1008: 10 V 10 ohm baseline, 5 V supply, 0.1 V drop
+1009: 100p across R11 180k 0.05 V drop
+1010: 150p 0.05 V
+1011: 180p 0.07V
+1012: 680p 0.16 V
+1013: 2n2 0.24 V
+1014: 6n8 0.27 V
+1015: 10n 0.10 V
+1016: 50 ohm 18 V baseline 0.08 V drop
+1017: 180p 0.01 V
+1018: 3.3 ohm 7 V baseline 0.16 V drop
+1019: 180p 0.18 V
+1020: Minimum constant current 15 V -> 10 V 50 ohm with 180p
+1021: No capacitor
+1022: 10 ohm 12 V -> 10 V with constant current, no capacitor
+1023: 180p added
+1024: 10 ohm 10 V baseline 0.10 V drop
+1025: Double 10n added to reference, double 1n to averaging. Same drop
+1026: 50 ohm 18 V baseline 0.07 V drop
+1027: Double capacitors, 0.09 V
+1028: 3.3 ohm 7 V baseline 0.23 V drop
+1029: Double capacitors, same drop
+1030: 10 ohm 10 V baseline
+1031: Half the reference resistors, 0.12 V drop
+1032: Half the averaging resistor too, 0.10 V drop
+1033: Half the averaging resistor only
+1034: ZK-S4 10 ohm 10 V load connect - disconnect
+1035: 10 ohm 10 V error comparator, output
+1036: Unit 2
+1037: 10 ohm 10 V baseline. Error comparator, reference, output, supply. Loop frequency 964 Hz
+1038: Quarter adjusting resistors
+1039: Half averaging resistor as well
+1040: Double averaging capacitance
+1041: 100k averaging resistor
+1042: 220n added across 180k. 0.03 V drop. So: quarter adjusting resistance, double averaging capacitance.
+1043: 50 ohm 18 V without 220n 0.14 V drop
+1044: With 220n 0.02 V increase
+1045: 3.3 ohm 7 V 0.20 V drop
+1046: 220n added, 0.18 V drop
+1047: 100k 10n standalone oscillator with TLV1812. Reference 10k + 5k, 10n 455 Hz
+1048: Reference capacitors replaced from 10n to 2.2n. 10 ohm 10 V baseline. 0.09 V drop. Loop frequency 1098 Hz
+1049: 220n added. 0.01 V increase
+1050: Unit 1 after replacing R3 10k with 8.2k. Oscillator resistor 1.92k 20 kHz
+1051: Gate, 24.6 V max. 21501 Hz, on 40.2 / 46.51 us, 86.4 %
+1052: Oscillator resistor 1k
+1053: Gate, 23.8 V max. 40323 Hz, on 21.3 / 24.8 us, 85.9 %
+1054: 20 kHz 10 ohm 10 V load. Oscillator, error comparator output
+1055: Charging 940 uF capacitor at 24 V. Current on 20 mOhm, 1/11 capacitor.
+1056: 330 uH inductor added
+1057: Larger timescale
+1058: With inductor
+1059: TLV1824 standalone oscillator 20 kHz. Up 29.36k, down 28.36k, 680p. Reference 10k, 5.1k, 220p
+1060: 100 kHz. Up 5.93k, down 4.93k
+1061: 10 ohm 10 V baseline, 0.08 V drop
+1062: 50k averaging resistor, no drop
+1063: Double 2n average capacitor, 100k resistor. 0.1 V drop
+1064: 50k, 0.08 V drop
+1065: 50k avg 2*1n baseline, no drop. 796 Hz
+1066: 680n output divider capacitor 0.08 V increase
+1067: No averaging. 0.02 V increase. 2051 Hz loop frequency
+1068: 680p output divider capacitor
+1069: No pull-up/down added: 470k + 2*1n averaging, threshold 100k / 1M. Ch1: No pull-down
+1070: Fast averaging 2*2n
+1071: 50 ohm 18 V
+1072: 10 ohm 10 V 2 * 2n 100k avg. Ch1: error comparator
+1073: Quarter reference resistors
+1074: 2 * 1n avg
+1075: 220n output divider
+1076: Normal reference resistors
+1077: 50 ohm 18 V quarter reference resistors
+1078: 220n added
+1079: 3.3 ohm 7 V
+1080: 220n added
+1081: 10 ohm 10 V lower supply voltage
+1082: 17.2 V max
+1083: With 220p
+1084: 10 ohm 10 V, From 2.2n to 2 * 680p reference capacitor, no averaging. 2526 Hz loop frequency
+1085: 2 * 1n averaging. 22.9 -> 10 V. 1037 Hz
+1086: 2 * 2n averaging. 10 V start. 1072 Hz
+1087: 2 * 3.2 n averaging. 1148 Hz
+1088: 2 * 1.22n 20.7 V start 751 Hz
+1089: 2 * 1.48n, 10 V start 825 Hz
+1090: 2 * 2n 1074 Hz
+1091: 2 * 1n reference, 10 V start
+1092: 50k avg 749 Hz (Compare #1065 for 2.2n reference)
+1093: 33k avg 707 Hz
+1094: 50k avg 680p output
+1095: 100k avg
+1096: 33k avg
+1097: Standalone oscillator 5 V supply 390k + 1n = 1 kHz
+1098: Avg capacitors replaced from 1n to 470p. 470p reference. 10 ohm 24.2 -> 10 V
+1099: 680p ref 23.1 V start
+1100: 900p 21.1 V
+1101: 1n 19.9 V
+1102: 1.5n 10 V
+1103: No averaging
+1104: 2.2n
+1105: 3.9n
+1106: 2.2n
+1107: 2.2n output capacitor, 0.11 V increase
+1108: 50 ohm 18 V
+1109: 2.2n output
+1110: 3.9n
+1111: 1.1n top, 1n bottom. Voltage stable but drops by 0.3 V. 731 Hz
+1112: No averaging 2336 Hz
+1113: Voltage instability disappears at 2 * 1n reference when supply falls. (Or when averaging is disabled)
+1114: Pull-up resistor 1k -> 2.4k, pull-down resistor 1k -> 2.2k. Pull-up signal, reference, output, pull-down signal. 927 Hz
+1115: 50 ohm 18 V 606 Hz
+1116: 3.3 ohm 7 V 1089 Hz
+1117: 10 ohm 10 V, 2 * 680p reference  1010 Hz
+1118: 2 * 220p, 18.5 V start 943 Hz
+1119: No averaging, 4584 Hz
+1120: Stable at 310p top, 330p bottom
+1121: No averaging 3469 Hz
+1122: 2 * 470p 1007 Hz
+1123: No averaging 3492 Hz
+1124: 470p -> 1.5n averaging 1259 Hz
+1125: 1150p averaging 1149 Hz
+1126: 50 ohm 18 V
+1127: 1150p averaging
+1128: 3.3 ohm 7 V
+1129: 1150p averaging
+1130: 10 ohm 18 V
+1131: 1150p averaging
+1132: Extra 470p added on output, output lowers to 15 V
+1133: 15 V set
+1134: 10 ohm 10 V 470p reference, 1n averaging. 1093 Hz
+1135: 50 ohm 18 V 437 Hz
+1136: 3.3 ohm 7 V
+1141: 10 ohm 10 V with 1/10 output
+1142: 3.8 V supply
+1143: Ch4: supply
+1144: 50 ohm 18 V
+1145: 10 ohm 12 -> 10 V low voltage control
+1146: Constant current control
+1147: 470p output to voltage divider capacitor
+1148: 50 ohm 18 V
+1149: 5 -> 2 V breadboard buck converter. Load 3.3 ohm, input resistor 33 ohm. Input, reference, output, supply. Logic current draw: 6.4 mA
+1150: Averaging added. 2 * 3.9n reference, 100k + 2 * 1.8n averaging 
+1151: Buck converter signal level shifting with 1 N-MOS, 3k + 100k || 5.1 V zener. Output 2.5 V. Oscillator, reference, emitter, base
+1152: 100k -> 1M, 4.56 V
+1153: NPN-PNP network: 1k + 1k NPN base, 1k || 2.4 V + 3k NPN collector, 5.4 V PNP emitter - collector, 3k PNP collector. In 4.4 V, out 2.5 V.
+1154: 4.2 V zener
+1155: Ch4: NPN base
+1156: Ch4: PNP base
+1157: 100n capacitor from comparator output to NPN base to speed up de-saturation. Ch3: comparator output, Ch4: NPN base
+1158: 47n
+1159: 10n
+1160: 1n
+1161: No cap
+1162: 4.7n
+1163: 690n
+1164: 4.7u
+1165: No-averaging boost converter. 50 ohm 23.3 V. Oscillator, reference, 1/10 output, input after fuse
+1166: 18 V

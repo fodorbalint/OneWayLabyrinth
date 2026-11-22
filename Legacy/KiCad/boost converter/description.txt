@@ -1,0 +1,206 @@
+Comparator summary:
+- Oscillator (U1A) 
+- PWM generator (U1B)
+- Low voltage disable (U2A)
+- Voltage stabilizer (U2B)
+- Current limiter (U2D)
+- Constant current indicator (U2C)
+
+At 4 V input voltage, U1A comparator creates a triangle wave between 1 and 3 V.
+
+The resistor from the output to input+ will be paralleled with either the top 10k or the bottom 10k resistor, and its value is calculated as:
+(parallel group resistance / total resistance) = 0.25
+1/(1/10+1/x) / (1/(1/10+1/x) + 10) = 0.25
+x = 5 kOhm
+
+Since the available resistor size is 5.1k, the thresholds will slightly shift to 1.01 and 2.99 V. 
+
+Capacitor and series resistor sizing:
+
+Small capacitors and large resistors might pick up noise from the high-current toroid inductor, so aim for towards the largest allowable capacitor size.
+The MCP6022 datasheet lists a 30 mA short-circuit current of 30 mA at 2.5 V supply and 22 mA on 5.5 V supply.
+To keep it within safe limits, a 10 mA peak current is acceptable. At 3 V maximum difference, R = 300 Ohm.
+With frequencies adjustable up to 50 kHz, the time of each half-cycle will be 10 uS.
+Using the RC time constant formula, charging a capacitor from 1 to 3 V at 4 V target voltage yields: T = R * C * ln(3)
+C = T / (R * ln(3)) = 0.00001 / (300 * ln(3)) = 30.34 nF
+Alternatives to the 300 ohm - 30.34 nF pair:
+470 ohm - 19.37 nF
+606.8 ohm - 15 nF
+910.24 ohm - 10 nF
+For temperature stability, use polyester capacitors, not ceramic disc capacitors.
+The following is recommended from elextra.dk:
+WIMA - MKS2 polyester kondensator - 15nF (0,015uF) 63V 5mm (H12104)
+For SMD assembly, use an C0G or NP0 MLCC capacitor.
+When a 1k fixed and a 10k adjustable resistor is used along with a 10 nF capacitor, the minimum freuqency is 4137 Hz, and the maximum is 45512 Hz.
+
+U1B creates the PWM signal and has a reference influenced by three resistors, two in series and one in parallel with the lower resistor. The parallel resistor is pulled up or down by the voltage feedback comparator, so if we aim for values between 1 and 2.75 V (to create duty cycles between 0 and 87.5 %) and set the upper resistor to be 56k, the equations are:
+1 / (1/x + 1/y) / (1 / (1/x + 1/y) + 56) = 1 / 4
+1 / (1/56 + 1/y) / (1 / (1/56 + 1/y) + x) = 1.25 / 4
+where x is the lower resistor, and y is the parallel resistor value.
+x = 44.8 and y = 32
+This calculation ignores the 1k pull-up resistor on the open-drain comparator, but we will count with it below for available resistor values.
+
+If we use 56k, 47k and 33k, the results will be:
+1/(1/47 + 1/33) / (1/(1/47 + 1/33) + 56) * 4 = 1.0287 (1.4 %)
+1/(1/47 + 1/33) / (1/(1/47 + 1/33) + 56) *  = 1.0287 (1.4 %)
+4 - 1/(1/56 + 1/34) / (1/(1/56 + 1/34) + 47) * 4 = 2.758 (87.9 %)
+
+If we use 56k, 43k and 33k:
+1/(1/43 + 1/33) / (1/(1/43 + 1/33) + 56) * 4 = 1.0002 (0.009 %)
+4 - 1/(1/56 + 1/34) / (1/(1/56 + 1/34) + 43) * 4 = 2.681 (84 %)
+
+We find that using the 56k, 47k and 33k resistors, we get 10.16 V at no-load on the lowest voltage setting (that should give 5.2 V) It is because when the TLV1824 pulls its output to ground, it will be slightly above (0.1198 V on 4 V supply with 1k pull-up resistor), which increases the PWM reference to 1.089 V, creating a non-zero duty cycle.
+We can calculate the internal resistor of the TLV1824, which will be 30.64 ohm. The network is represented by a H-shape, where the upper-left resistor is 1k, the lower-left 30.64, the horizontal 33k, the upper-right 56k and the lower-right 47k. In order to get the correct PWM reference voltages of 1 and 2.75 V, we need to recalculate the horizontal and lower-right resistors if we keep the upper-right at 56k. The results are: horizontal 29 034.4, lower-right 43 008.8.
+
+43k and 27k resistors are available, so we get reference voltages of 
+0.97 and 2.79 V.
+For even better accuracy, we can take the pool of all available JLCPCB basic / promotional extended resistors: 20, 22, 24, 27, 30, 33, 36, 39, 40.2, 43, 47, 49.9, 51, 56, 62, 68, 75, 82, 91, 100, and we get 0.996 - 2.749 for a 39, 30 and 20 kOhm resistor combination.
+If a slightly more range is desirable, 43 - 33 - 22 gives 0.995 and 2.751 V.
+
+The maximum duty cycle should be sufficient to maintain the load at the target voltage, in this case 500 mA at 24 V. 100% duty cycle should be avoided at all cost as if will short-circuit the inductor, but it can happen in reality when the high current of the inductor sags the source voltage, it lowers the triangle wave peaks, while the reference voltage that is stored in a capacitor does not adjust that fast, resulting in 100% PWM for a few cycles. The solution is a 22 ohm resistor and a 100 uF capacitor in series with the input, that will keep the supply of the comparators relatively stable.
+
+The output of U1B will drive the bases of the NPN and PNP transistor setup. Their emitter are tied together too.
+Component selection:
+PNP: Either 2N3906 or 2N5401 can be used (the latter is rated for higher voltage and current)
+NPN: 2N3904 or 2N5551.
+1 kHz charge and discharge of a 10 uF capacitor shows that the two product line yields the same speed, but the 2N5 line gives a better emitter voltage range: 0.65 to 3.45 vs 0.7 to 3.4.
+
+U2A is the low-voltage disable open-drain comparator. A stable 2.5 V is compared against a resistor divider of 10k (adjustable) and 50k, pulling the PWM reference close to 0 V by a 1k resistor. So the default values give 3 V battery cutoff.
+This will only stop the boosting, the oscillator will still consume a few mA, and the load can still drain the battery through the diode.
+
+U1B is the voltage regulator that takes the divided voltage from the output and compares it with a 1.25 V reference, pulling up or down the input+ of the PWM generator in pulses. To prevent erratic oscillations, it is important to store the PWM reference in a capacitor, but low-frequency oscillations can still happen.
+
+U2D is the current limiter, which has its output tied to the voltage regulator's output. So they perform the same regulation.
+
+The difference between the two comparators is that the potentiometer for setting the voltage is part of scaling down the output voltage, while, for current measurement, a fixed 20 mOhm shunt is used, and the potentiometer is in the 2.5 V resistor divider setup.
+To ensure uniform direction, both potentiometer change the resistance between their pin 2 and 3 (away from the screw at pin 1), and when they are reduced (by a clockwise turn), the voltage / current effect increases.
+
+Voltage stabilizer potentiometer calculation:
+
+The scaled-down output voltage is compared against a fixed 1.2475 V. If we set the minimum voltage to 5 V, and the maximum to 30 V, using a bottom 7.5k resistor, the top resistor has to be (30 - 1.2475) / 1.2475 * 10 000 = 172 860.72 when the potentiometer has zero resistance.
+To get the highest potentiometer resistance:
+(7 500 + x) / 230 481 = 1.2475 / (5 - 1.2475)
+x = 49.966.69
+If we scale up for a 50k potentiometer, the bottom resistor will be 7 505 ohm, and the top 172 975.96.
+For actual available components, a 7.5k + 180k pair gives:
+(7.5 + 180) / 7.5 * 1.2475 = 31.1875 V
+(7.5 + 50 + 180) / (7.5 + 50) * 1.2475 = 5.1527 V 
+If we use a 4.7M resistor in parallel with the 180k, it will give us 173 360.65 ohm, and the results change to 30.083 V and 5.0086 V.
+
+Current limiter potentiometer calculation:
+
+At zero current, input+ is at 227.3 mV, the 1/11 point of the regulated 2.5 V. We can set a maximum current of 5 A on the output, which results in a voltage drop of 100 mV on a 20 mOhm shunt resistor, so input+ will be (2.5 - 0.1) / 11 + 0.1 = 318.2 mV.
+
+To find a bottom (y) and top (x) resistor pair that comes closest to the thresholds (but stays below 227.3 mV) for a given potentiometer size (a), solve the following equations:
+y / (x + y) * 2.5 = 0.31818
+y / (x + y + a) * 2.5 = 0.22727
+=>
+y / (x + y) = 0.1273
+y / (x + y + a) = 0.0909
+
+Running the combinatorics of the kOhm resistor list:
+1, 1.2, 1.5, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 4.99, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1, 10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 40.2, 43, 37, 49.9, 51, 56, 62, 68, 75, 82, 91, 100
+for 4750, 9500, 19000, 47500 ohm potentiometers yield the following results:
+
+         x      y      Eq1      Eq2      Error1      Error2
+-----------------------------------------------------------
+4750     8.2    1.2    0.1277   0.0848   +0.3 %      -6.71 %
+9000     18     2.7    0.1304   0.0894   +2.4 %      -1.65 %
+19000    39     5.6    0.1256   0.0881   -1.3 %      -3.08 %
+47500    82     12     0.1277   0.0848   +0.3 %      -6.71 %
+
+The 10k potentiometer is chosen in this design due to its low error at no current. Because 10k actual resistance is not guaranteed, we have set its maximum value down by 500 ohm. This way, current can be safely adjusted down to zero.
+
+Keep in mind that as long as a load is connected, current draw cannot be zero. Without boosting, the output voltage is 0.2 V below battery voltage, due to the voltage drop on the Schottky-diode.
+
+U2 comparator set has its ground at the negative side of the current-sensing shunt resistor (the positive side of which is output-). Since current flows through the ground plane between input- and output-, it creates a voltage drop that would cause inaccurate readings if the ground was placed at input-.
+This also means that the voltage set is constant between shunt- and output+ and will drop slightly on the output at load current.
+
+Component choices for comparators:
+
+U1 needs to accept rail-to-rail input and has to have push-pull output.
+U2 also needs rail-to-rail input, but open-drain output.
+U4 has inputs between 3/4 and 1/4 (+-9 %) of the supply. Push-pull output.
+
+LM339: 1.3 uS response time, one input must be lower than V+ - 1.5 V.
+MCP6022: rail to rail input, push-pull output, 7 V/us slew rate. Works for driving the MOSFET through the NPN-PNP transistor pair, but it does so with 600/750 nS rise/fall times, while TLV3202 achieves this at 400/600 ns.
+800 ns rise/fall measured on the output, giving 5 V/us actual slew rate.
+TLV3201 (single) or TLV3202 (dual) rail to rail input, push-pull output, 40 ns response time, 1 mV offset. Because it is so fast, noise might flip the output. On a breadboard, the triangle wave peaks were reduced because of this in some cases. No issue on SMD-assebled board. 300 ns rise/fall times measured.
+MAX944 (quad) rail to rail input, push-pull output, 80 ns response time, 1 mV offset (unavailable)
+LMC6762 (dual): rail to rail input, push-pull output, but high input offset voltage at 3 mV, hysteresis
+LMC6772 (dual): rail to rail input, open-drain output, but high input offset voltage at 3 mV
+LMC7221 (single): open-drain output
+TLV1822 (dual): rail to rail input, open-drain output
+TLV1824 (quad) [chosen]: rail to rail input, open-drain output, 500 uV offset.
+NCX2222 (dual): rail to rail input, open-drain output, internal hysteresis
+TS883 (dual): rail to rail input, open-drain output
+TSL339 (quad): rail to rail input, open-drain output (unavailable)
+
+Reference voltage:
+
+2.5 V: TL431 [chosen]: When used on the output, find the appropriate resistor size for the target voltage. A 1k resistor on 15 V output will give a reference of 2.7 V, while a 10k resistor will make it low at lower output voltages.
+According to the datasheet, it needs at least 1 mA cathode current, and actual measurements show that it starts dropping voltage at 680 uA. To ensure 2.5 V at 5 V output voltage, a 2k resistor was chosen, which gives 1.25 mA current.
+5 V: UA78L05 has 1.7 V dropout voltage. For SMD assembly, use TPS7A16.
+
+N-channel MOSFET:
+
+IPD90N04S4-02-VB or TK80S04K3L-VB has TO-252 package and 2mΩ@4.5V on-resistance, comparable to 1.7mΩ@4.5V of an CSD16325Q5, but much better heat dissipation. Although at 3V, these have 5 mΩ resistance, while CSD16325Q5 have 2.2 - 5 mΩ. CSD16325Q5 can be substituted with Infineon BSC011N03LS. It offers a lower 1.65 mΩ resistance at 3.2V.
+
+PWM reference averaging
+
+We find that, while at near maximum PWM, the reference is flat, lowering it will result in widening oscillations, especially for a low-resistance load where higher output current flows. This does not only emit a 200 Hz audible whining but results in a lower efficiency as well. Increasing the PWM reference capacitor will make the oscillation slightly narrower, but much slower, and above 30 nF, runaway happens at high PWM where the PWM is kept high for too long, reducing input voltage (and therefore the peak of the triangle wave) and further increasing PWM and current draw. 10 nF gives a fast enough response to avoid this, but we need a circuit that averages the overall trend, while allowing small changes to happen fast.
+For developing this, 10 V output was chosen at 10 ohm (at approximately 3.5 V supply), which gives oscillates the PWM reference between 0.95 to 2.35.
+The concept is that, by adding a second capacitor through a series resistor to the PWM reference, we can store an average value, and using a comparator, the PWM reference is pulled closer to this.
+Implementations vary. Four methods were tried out until I found a working one.
+
+1. Comparator input +: average. input -: reference. Output connected to the reference with a resistor, pulling it closer to the average, proportional to the difference. While it works for dampening a wildly oscillating reference, it will cause instability when the reference is flat (#794 graph)
+
+2. Here, an op-amp was used to create the same voltage as the average, and the reference was pulled closer to this. Same instability at higher PWM setting (#781).
+
+3. An opposing diode pair was added, to set a threshold, below which regulation does not happen. But it still goes into instability (#792). If the input voltage rises a little, the reference should rise proportionally to maintain the same PWM, but it is slowed down by the average, creating a slightly lower PWM, which makes the input rise even more, and it continues, until the average has caught up. Meanwhile, the output dropped by 30% for a few ms.
+
+4. (#796 and after) Both the reference and an average is divided down by resistors, to 83 or 90%. First comparator input +: average divider, input -: reference. Second comparator input +: average, input -: reference divider.
+If reference goes below 90% of average, it is pulled up by a resistor. If average is below 90% of reference, the reference is pulled down.
+A diode pair is used to prevent the other states of the comparators, leaving the reference intact when it is close to the average. Without them, the reference would be pulled to 1/2 of the supply voltage.
+This solves the instability problems mentioned earlier.
+But we need to adjust component values to keep voltage drop minimal when a load is connected (#803 and after). The averaging capacitor or its series resistor must not be too big.
+
+5 (#810 and after) To prevent the average voltage from shifting, this version only divides the reference, to both up and down direction. And, there are two junctions per side, because the junctions farthest from the middle will be used for load connect and disconnect events.
+If we simply pulled the reference to average, it would rise and fall slow, dropping the voltage too much on load connection, and raising it on load disconnection. So we need a second averaging capacitor that moves 3-5 times slower, and two additional comparators that disable pulls until the slow capacitor has caught up.
+The concrete resistor divider values are 1M + 100k + 50k + 50k + 100k + 1M where the reference is in the middle. During stable load, the reference is pulled so that the 50k + 100k junctions are aligned to the fast average. The lower 100k + 1M junction is well below both the fast and the slow average, but on load connect, the fast average will move away from the slow, and the lower 100k + 1M will rise above the slow average. That's when the comparator switches state to high, which, through a diode, connects to the resistor and diode junction of the pull-down. Current will flow between the two comparator outputs, but not from the reference.
+Load disconnection is the same, just reversed. In practice, because it takes time for the fast average to move away from the slow and hit the threshold, voltage will still rise by 5-10 % on load disconnection for a few ms, while load connection shows another output waveform: the output voltage just ripples for a short period, but there isn't a deep diving period.
+
+6. No pull-up or down disable from using slow averaging (#844), but symmetric capacitors for both the reference and the fast avarage.
+The problem with the previous method was that the pull-up or pull-down disabling signal initiated an instability at 28 V no-load or 18 V 50 ohm. (#817 - #826). And this extra complexity is not needed. If the fast averaging capacitor is kept low enough, the voltage drop at load connect will be minimal.
+However, we can still get a low-frequency oscillation (#845), and it comes down to the average shifting below the actual reference average, due to the voltage drop on the resistor in series with the averaging capacitor.
+By adding a second capacitor from the average to rail, this assymmetry is fixed (#864).
+From here on, the issues we encounter are: When the top limiter is too low (below 30k / 1M), the minimum no-load voltage will be above 5 V, and with a too low bottom limiter (<100k), the maximum output for a given load does not reach the unregulated voltage (#868, #876, #899); the output will we wavy.
+The reason for both is measurement interference. If do not measure the average node, these phenomena disappear. Otherwise, we must add 5.1M to ground to pull no-load voltage down to 5 V or 5.1M to rail to get maximum output.
+Using the concept of symmetric capacitors, we should add one from the reference to the rail as well. The difference (apart from reducing the cycle frequency) is not that noticable at this point, but it will accomodate changes in the supply voltage better, so we can expect more stability.
+
+To find the new resistor values, solve this task:
+
+"I have a resistor network that, in one state, makes a Y-shape with 3 resistors, and in the other state, a H-shape with 5 resistors.
+
+The Y-shape has 21k top-left (20k + 1k), 39k top-right and 30k bottom resistors, which give 2.75 V in the junction with 4 V supply voltage.
+The H-shape has 1k top-left, 30.64 ohm bottom-left, 20k horizontal, 39k top-right and 30k bottom-right resistors, which give 1 V in the right junction.
+There will be added 1050 kOhm resistance from the junction to ground, and same resistance to rail.
+Can you pick new resistors from the list below in place of the 20k, 39k and 30k resistors that maintain the 2.75 V and 1 V junction voltages as close as possible? Besides accuracy, the lower the resistor values, the better.
+
+This is the list, in kOhms:
+1, 1.2, 1.5, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 4.99, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1, 10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 40.2, 43, 37, 49.9, 51, 56, 62, 68, 75, 82, 91, 100"
+
+Results:
+
+Top-left: 7.5, top-right 15, bottom 12
+
+Y-junction
+4 * 1 / (1/12 + 1/1050) / (1 / (1/8.5 + 1/15 + 1/1050) + 1 / (1/12 + 1/1050)) = 2.7492
+Approximate H right junction: 4 * 1 / (1/12 + 1/1050 + 1/7.5) / (1 / (1/12 + 1/1050 + 1/7.5) + 1 / (1/15 + 1/1050)) * (1 + 4 * 30.64 / 1030.64) = 1.06 (1.005 actual)
+
+Problem with TLV1814:
+
+When creating the oscillating wave, the comparator flips from high to low at 200 mV overshoot and 4 us delay. For PWM signal, comparator 2 changes from low to high at 150 mV undershoot. These two add up to reduce the maximum duty cycle to 78.5 % from the designed 87.5 %.
+The behaviour is also present in the 2-comparator chip TLV1812, although the overshoot is only 100 mV at 20 kHz, and the undershoot is minimal. At 100 kHz, the overshoot is 370 mV, and the undershoot is 100 mV. The 4-comparator open-drain version TLV1824 fares better: 100 mV over/undershoot at 100 kHz.
+
+For accuracy, replace the TLV1814 with 2 pieces of TLV3202 (or the newer TLV3212 if available.) Just be aware, that while the TLV181x and TLV182x family supports input voltages up to 40 V, the TLV3202 may not get more than 5.5 V.

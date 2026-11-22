@@ -1,0 +1,26 @@
+Oscillator range on 5 V supply
+
+Symmetric resistors 10k, up/down 4.99k
+Resistance on one side: 1/(1/10+1/4.99) = 3.329 kOhm
+Resistance on other side: 10 kOhm
+Low point: 1/(1/10+1/4.99) / (1/(1/10+1/4.99) + 10) * 5 = 1.2487 V
+High point: 3.7513 V
+
+Reference range
+
+Pull-up resistor 1k, TLV1824 30.64 ohm to ground.
+Horizontal 18k, upper 40.2k, lower 39k.
+
+"I have a resistor network consisting of 5 resistors, arranged in a H-shape. 
+The upper-left resistor is 1k. The lower-left 30.64 ohm. Can you find a combination of three resistors for the horizontal and the upper/lower right legs that yield slightly above 3/4 supply voltage in the right junction when the lower-left leg is disconnected and slightly below 1/4 when the lower-left leg is present?
+Besides precision, it is also important that the sum of resistors in the right column are approximately 30k.
+
+This is the list of the available resistors, in kOhms:
+1, 1.2, 1.5, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 4.99, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1, 10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 40.2, 43, 37, 49.9, 51, 56, 62, 68, 75, 82, 91, 100"
+
+Results when using 15k, 15k and 6.2k: 0.7551 and 0.2431 Vcc
+
+"Now, using the combination you have found (15k, 15k, 6.2k), can you find two additional resistors that:
+One, in the low state, will pull the junction up to 0.75 Vcc. The other, in the high state, will pull the junction down to 0.25 Vcc. You can calculate the exact resistance values. I will pick an available resistor accordingly."
+
+Pull-up resistor: 1678.4 -> 1.8k, pull-down resistor 1818.2 -> 1.8k
