@@ -74,7 +74,6 @@
 			(dielectric_constraints no)
 		)
 		(pad_to_mask_clearance 0)
-		(pad_to_paste_clearance -0.05)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
 			(front yes)
@@ -90,10 +89,10 @@
 		)
 		(capping no)
 		(filling no)
-		(aux_axis_origin 12 12)
+		(aux_axis_origin 7 7)
 		(grid_origin 12 12)
 		(pcbplotparams
-			(layerselection 0x00000000_00000000_55555555_5755f5ff)
+			(layerselection 0x00000000_00000000_55555555_55557550)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
 			(disableapertmacros no)
 			(usegerberextensions no)
@@ -105,7 +104,7 @@
 			(svgprecision 4)
 			(plotframeref no)
 			(mode 1)
-			(useauxorigin no)
+			(useauxorigin yes)
 			(pdf_front_fp_property_popups yes)
 			(pdf_back_fp_property_popups yes)
 			(pdf_metadata yes)
@@ -122,7 +121,7 @@
 			(sketchdnponfab yes)
 			(crossoutdnponfab yes)
 			(subtractmaskfromsilk no)
-			(outputformat 1)
+			(outputformat 5)
 			(mirror no)
 			(drillshape 0)
 			(scaleselection 1)
@@ -195,6 +194,12 @@
 		(path "/8bc7bd4d-368d-4f70-9559-1674a14f41d0")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -348,6 +353,12 @@
 		(path "/21166595-ae00-4515-9c89-6d97f5c5f2a3")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -514,6 +525,12 @@
 		(path "/1bae9301-5465-4c03-a9bf-c0e58e8ced93")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -718,6 +735,12 @@
 		(path "/48841eb6-27b0-4ab0-90a8-202d567188b6")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -890,6 +913,12 @@
 		(path "/bc8a396b-a4ca-4f5b-b1fb-10db5d203d23")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1185,6 +1214,12 @@
 		(path "/1f564942-7b7b-4815-8b98-1bbca9c73682")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1478,6 +1513,12 @@
 		(path "/432f9def-d712-41b3-8e37-f99ffa4903ad")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1631,6 +1672,12 @@
 		(path "/06d2020a-950f-458d-bf8f-e4e5130b6f03")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1777,6 +1824,12 @@
 		(path "/cc3fa525-c11d-4d9d-a6ac-c8fefd4ce954")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2073,6 +2126,12 @@
 		(path "/908f5dc1-5fa0-49c6-8363-0addfb14bd39")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2229,7 +2288,7 @@
 				)
 			)
 		)
-		(property "Value" "5K"
+		(property "Value" "10K"
 			(at 2.54 3.3 90)
 			(layer "F.Fab")
 			(uuid "1ee966a1-fcac-498d-b3c7-feb935592a63")
@@ -2309,6 +2368,12 @@
 		(path "/2a7fb2c6-34f3-448e-8131-bdcc7b6b28df")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2630,6 +2695,12 @@
 		(path "/3536887a-2afa-4537-a52e-4a9743d7713d")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2734,7 +2805,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99K"
+		(property "Value" "5K"
 			(at 0 1.83 180)
 			(layer "F.Fab")
 			(uuid "65f38ebc-fcb0-494d-9dee-94e734ca75ce")
@@ -2783,6 +2854,12 @@
 		(path "/218b64c2-1df4-49ff-85e3-2b010efdaf71")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2926,6 +3003,20 @@
 		(path "/81b47828-c937-497c-b19c-1a9c2a021bf4")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
+			)
+			(unit
+				(name "B")
+				(pins "5" "6" "7")
+			)
+			(unit
+				(name "C")
+				(pins "8" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3188,7 +3279,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(D6-K)")
+			(net "Net-(U2A--)")
 			(pinfunction "+_5")
 			(pintype "input")
 			(uuid "81dc4069-658c-4916-84b0-1909dc18add8")
@@ -3198,7 +3289,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U2A--)")
+			(net "Net-(D6-K)")
 			(pinfunction "-_6")
 			(pintype "input")
 			(uuid "f590a3ed-d0c6-42ce-963d-6672fea222a7")
@@ -3301,6 +3392,12 @@
 		(path "/3dbff03d-87da-4eb8-92f7-31cfe0da9e64")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3472,6 +3569,12 @@
 		(path "/f61bfab6-3a2b-41de-943e-f015a30e0624")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3767,6 +3870,12 @@
 		(path "/5f5ea78f-868b-4d5c-ba34-b630af4c2e91")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4050,6 +4159,12 @@
 		(path "/7018196c-9f60-4831-8255-d1688995675e")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4221,6 +4336,12 @@
 		(path "/64a8852a-be32-4f36-8ba2-7554c7ac254a")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4514,6 +4635,12 @@
 		(path "/3d0fcd87-220a-4765-b3a6-d809464df6c6")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4617,7 +4744,7 @@
 				)
 			)
 		)
-		(property "Value" "470p"
+		(property "Value" "1n"
 			(at 0 1.85 270)
 			(layer "F.Fab")
 			(uuid "2c40118b-c95c-4af5-82ed-7b895c52c531")
@@ -4666,6 +4793,12 @@
 		(path "/f343f3cc-6174-4ca8-82e0-fb5aea644999")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4819,6 +4952,12 @@
 		(path "/a0ffda31-76c8-4518-b083-3a132f0eee34")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5005,6 +5144,12 @@
 		(path "/5522d855-cd8e-4b06-969c-87ad986b4a2e")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5325,6 +5470,12 @@
 		(path "/efba9c0f-efa7-480a-aede-f32b6eaa9f1c")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5470,6 +5621,12 @@
 		(path "/67711c92-a7cb-4567-a24b-7b64e3f4450b")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5754,6 +5911,12 @@
 		(path "/97e1fb0e-5d30-4c6f-a9c4-65316c380750")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5908,6 +6071,12 @@
 		(path "/bffe35a4-8807-46a1-9114-39062a573aa3")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6053,6 +6222,12 @@
 		(path "/deda13ad-9a6a-4940-8be9-b2f2a58e01d9")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6117,7 +6292,7 @@
 				)
 			)
 		)
-		(property "Value" "TLV3202"
+		(property "Value" "TLV1812"
 			(at 3.4 0 0)
 			(layer "F.Fab")
 			(uuid "a614a09f-eaa2-478f-9aca-5abfd01ebf5a")
@@ -6156,6 +6331,20 @@
 		(path "/72243c30-970c-4442-8eb2-cf6c4598cd91")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
+			)
+			(unit
+				(name "B")
+				(pins "5" "6" "7")
+			)
+			(unit
+				(name "C")
+				(pins "8" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6532,6 +6721,12 @@
 		(path "/d2c4a55a-fc12-4327-bb26-e9d638e96601")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8270,6 +8465,12 @@
 		(path "/c09e66e3-e992-4006-b968-c68db316792c")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8424,6 +8625,12 @@
 		(path "/5c7a8ad1-246d-4b35-a0b0-3121dde84f22")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8777,6 +8984,12 @@
 		(path "/ed3daaa0-90b8-42f7-abf8-343e272fb898")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -8902,6 +9115,12 @@
 		(path "/605d0c29-e249-49ac-9c7a-44e19685c5ac")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9047,6 +9266,12 @@
 		(path "/7eef3a81-bb82-4a1b-b9d9-bc5771cbb59d")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -9178,6 +9403,12 @@
 		(path "/f5d281f5-3cf7-4088-97e6-a27a1d101342")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9480,6 +9711,12 @@
 		(path "/d730a2af-a935-410e-a51f-0a8afc0aa8e9")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9633,6 +9870,12 @@
 		(path "/3fe8bee5-4dac-4d06-8c11-49e72f43a1e6")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9995,6 +10238,12 @@
 		(path "/1c6538c7-59b9-44ec-900f-3ecf786d929e")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10149,6 +10398,12 @@
 		(path "/9e10bf53-ad7c-460e-b8cc-920208bbc98b")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10303,6 +10558,12 @@
 		(path "/8e1e4d6f-dcc6-492c-bd24-cc0f464238be")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10456,6 +10717,12 @@
 		(path "/1245a172-7d6b-4884-9820-165f148b037c")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10609,6 +10876,12 @@
 		(path "/3af23c70-7751-4ae6-a4f0-4abf6cc5bdd1")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10763,6 +11036,12 @@
 		(path "/04932336-e28f-4f4a-9037-718cf3091193")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10867,7 +11146,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7n"
+		(property "Value" "0"
 			(at 0 1.85 0)
 			(layer "F.Fab")
 			(uuid "4a95cd8f-dad9-4b06-a391-a18b3148e56e")
@@ -10916,6 +11195,12 @@
 		(path "/2adbc8ab-4f5d-4fcb-9469-cc2c329c54bc")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11018,7 +11303,7 @@
 				)
 			)
 		)
-		(property "Value" "0.01"
+		(property "Value" "0.02"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11060,6 +11345,12 @@
 		(path "/8399a9c8-6e00-4b5a-9405-5b6e6ee89953")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd exclude_from_pos_files)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -11207,6 +11498,12 @@
 		(path "/ebb76f91-d56d-449a-8814-902d9e8b81fb")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11353,6 +11650,12 @@
 		(path "/198f5902-e51f-42db-91e5-6cc1ee430324")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11669,6 +11972,12 @@
 		(path "/b6dff1f3-6a20-47b0-a52c-412a019f9dc5")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11841,6 +12150,12 @@
 		(path "/06f8e0be-c777-4829-b765-914b6cfd5a24")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12126,6 +12441,12 @@
 		(path "/13cadd48-a9b9-4c58-a3c5-ab68a5fbd9a8")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -12251,6 +12572,12 @@
 		(path "/a7870b1b-f99f-4dac-8a03-8b21ac094aca")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12396,6 +12723,12 @@
 		(path "/ad29b382-7165-436c-90a3-ab215c2c9ca8")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "4" "5" "1" "2" "3")
+			)
+		)
 		(clearance 0.25)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -12990,6 +13323,12 @@
 		(path "/63058c4a-a051-40e2-bfca-42428ffbf252")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13143,6 +13482,12 @@
 		(path "/7b18789b-b419-4a93-9f82-a4456d6fe30f")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13297,6 +13642,12 @@
 		(path "/ee618a2f-6deb-4569-8c6e-7868212e8601")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15035,6 +15386,12 @@
 		(path "/f25b7a25-4ea0-4381-a1a9-08e2ffef557a")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15189,6 +15546,12 @@
 		(path "/3fe87978-6d25-47a3-91af-a35ce31aa80e")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15361,6 +15724,12 @@
 		(path "/4068ba94-457d-4472-824e-fdd620992781")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15656,6 +16025,12 @@
 		(path "/b807c1d2-52b9-47df-8f09-5132ee1ce32f")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15910,6 +16285,12 @@
 		(path "/d6fa309e-9d86-4380-9a87-ade0474758a7")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16063,6 +16444,12 @@
 		(path "/287f05db-8baf-4bbc-816a-74a0f270d3e1")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16206,6 +16593,20 @@
 		(path "/ef33ede6-de39-4c3c-90f7-07ee58d89a84")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
+			)
+			(unit
+				(name "B")
+				(pins "5" "6" "7")
+			)
+			(unit
+				(name "C")
+				(pins "8" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16573,6 +16974,12 @@
 		(path "/b078cc54-8001-4e91-a8b2-4a0b8ebe3721")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -16685,6 +17092,12 @@
 		(path "/91112eb5-8c87-43b2-a78b-a925994ac460")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16838,6 +17251,12 @@
 		(path "/e1da7f6c-4d73-4de0-81d4-d85c8261eba0")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16991,6 +17410,12 @@
 		(path "/9c80b6a3-5c68-4dd0-a081-fa8671ba7d22")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17143,6 +17568,12 @@
 		(path "/e6fabb3e-725a-4e3c-bd8b-2d0ccba8e8e7")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17288,6 +17719,12 @@
 		(path "/e0b7b872-b34e-4445-a9f4-6f493f5c58a9")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17582,6 +18019,12 @@
 		(path "/ced61c78-6c32-46fc-8c01-49b98b0acf4b")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -17712,6 +18155,12 @@
 		(path "/2e1118c6-f9e7-4a3b-a9f3-e251ea8dd320")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(clearance 0.25)
 		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -17848,6 +18297,12 @@
 		(path "/29661467-2268-47cb-bffd-4bab17282bd4")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18168,6 +18623,12 @@
 		(path "/cb881e0a-5590-4018-91a8-ba4ac426a298")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18321,6 +18782,12 @@
 		(path "/2854de57-663e-43ae-8200-54ec5244fc5d")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18475,6 +18942,12 @@
 		(path "/3ca521d6-f2af-4bf5-aec2-cf04c357998f")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18623,6 +19096,12 @@
 		(path "/35d64190-db88-461a-847d-c774b26ce62b")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
 		(net_tie_pad_groups "1, 2")
 		(duplicate_pad_numbers_are_jumpers no)
@@ -18716,6 +19195,12 @@
 		(path "/290d8023-ab72-4f97-aae4-da13785d9115")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -18833,6 +19318,12 @@
 		(path "/ed228ed4-4a70-4698-839a-d85ffeb23a08")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19140,6 +19631,12 @@
 		(path "/5c88766a-f114-44f4-8081-299208c615ec")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -19257,6 +19754,12 @@
 		(path "/5d69b26f-6129-4382-9a32-121b0520f2fc")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19523,7 +20026,7 @@
 				)
 			)
 		)
-		(property "Value" "470p"
+		(property "Value" "1n"
 			(at 0 1.85 90)
 			(layer "F.Fab")
 			(uuid "cdbc3bef-9a0e-449d-afe5-da85ce352eb2")
@@ -19572,6 +20075,12 @@
 		(path "/719f52a1-8153-44e6-9c2b-e5d4919ba689")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19724,6 +20233,12 @@
 		(path "/512ccbe1-17d9-4dcd-ab00-e8ea052eebb2")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19828,7 +20343,7 @@
 				)
 			)
 		)
-		(property "Value" "100K"
+		(property "Value" "150K"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "6ba4f2e7-adcb-428a-9649-421dafba92a5")
@@ -19877,6 +20392,12 @@
 		(path "/1773d89f-c50f-4983-bc3c-4e4690dc56e1")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20031,6 +20552,12 @@
 		(path "/bcd750a8-3b0c-4630-8b10-6bcae308a3f3")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20184,6 +20711,12 @@
 		(path "/f2f02216-8bde-4cee-8d6b-b54715f93401")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20336,6 +20869,12 @@
 		(path "/4356d95f-97de-45e3-b50f-408aa2ad7739")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20479,6 +21018,12 @@
 		(path "/2f26115d-3cf5-4b76-83d3-1c95b0c617c1")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20856,6 +21401,12 @@
 		(path "/34313d8e-7d7d-4eaf-b808-3bab830124c4")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21009,6 +21560,12 @@
 		(path "/f79d263f-b516-487b-830e-76ffe4eaa1c9")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21237,6 +21794,12 @@
 		(path "/9e152f14-082e-4ec4-b310-ced28a835caa")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -21348,6 +21911,12 @@
 		(path "/5b5987ff-1172-4678-9338-fdad6d374a8d")
 		(sheetname "/")
 		(sheetfile "buck module v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
 		(net_tie_pad_groups "1, 2")
 		(duplicate_pad_numbers_are_jumpers no)
@@ -24534,12 +25103,20 @@
 		(uuid "2dc953e3-e121-4277-815b-20fe3f66953c")
 	)
 	(segment
-		(start 45.295 40.505)
-		(end 45.3 40.5)
+		(start 45.565 39.235)
+		(end 45.6 39.2)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "Net-(D6-K)")
-		(uuid "46931d93-9539-4e93-97a7-ee868db29412")
+		(uuid "3630e259-1816-4dcb-bfdd-19a1a063d761")
+	)
+	(segment
+		(start 44.075 39.235)
+		(end 45.565 39.235)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "Net-(D6-K)")
+		(uuid "391981c8-c612-482c-ad32-e476dd21eec1")
 	)
 	(segment
 		(start 50.15 38.3)
@@ -24686,28 +25263,12 @@
 		(uuid "b5a26027-f93e-40f3-bd78-13cd98355a72")
 	)
 	(segment
-		(start 45.4 40.6)
-		(end 45.6 40.6)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(D6-K)")
-		(uuid "b9839f3c-aef8-4647-9b2c-7f656643af6b")
-	)
-	(segment
 		(start 50.15 40.6)
 		(end 50.15 38.3)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "Net-(D6-K)")
 		(uuid "bb0b38d1-1130-4108-a4d5-f1bcf75ae69f")
-	)
-	(segment
-		(start 45.3 40.5)
-		(end 45.4 40.6)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(D6-K)")
-		(uuid "bdf0ca3d-d153-4097-adfb-465252c3108f")
 	)
 	(segment
 		(start 47.05 45.2)
@@ -24733,14 +25294,6 @@
 		(net "Net-(D6-K)")
 		(uuid "f3274db2-d013-460c-b2a4-eebd2581d5e2")
 	)
-	(segment
-		(start 44.075 40.505)
-		(end 45.295 40.505)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(D6-K)")
-		(uuid "f82d67d4-0c0b-4cf2-a452-86fa488a4264")
-	)
 	(via
 		(at 28.8 51.253002)
 		(size 0.6)
@@ -24758,12 +25311,12 @@
 		(uuid "37eb4cfd-9791-4263-8a74-9a58b2740917")
 	)
 	(via
-		(at 45.6 40.6)
+		(at 45.6 39.2)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "Net-(D6-K)")
-		(uuid "402ec23a-b352-439d-b624-824f95805c86")
+		(uuid "8466e081-c0e1-4f78-b624-da009a5fdcd7")
 	)
 	(via
 		(at 51.4 38.3)
@@ -24782,44 +25335,12 @@
 		(uuid "001f987f-d8e5-4f52-b320-a4237101da21")
 	)
 	(segment
-		(start 44.75 39.206497)
-		(end 44.75 39.993503)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(D6-K)")
-		(uuid "022a2775-e14c-4c7b-81cd-f83f97ce01e2")
-	)
-	(segment
-		(start 51.4 38.3)
-		(end 51.05 38.65)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(D6-K)")
-		(uuid "494b6c55-b7ae-49d1-9c3f-d57e0715f738")
-	)
-	(segment
-		(start 45.306497 38.65)
-		(end 44.75 39.206497)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(D6-K)")
-		(uuid "4f451f18-ebf2-49f1-8534-6b3cb727152b")
-	)
-	(segment
 		(start 28.8 50.918997)
 		(end 30.868997 48.85)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(D6-K)")
 		(uuid "60ee5f12-38e6-4e0f-bfa9-4110915a059d")
-	)
-	(segment
-		(start 51.05 38.65)
-		(end 45.306497 38.65)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(D6-K)")
-		(uuid "66292cb6-bf47-4e8b-bc61-b7bdb93be735")
 	)
 	(segment
 		(start 30.868997 48.85)
@@ -24830,20 +25351,28 @@
 		(uuid "6a7f19c6-e072-4e28-893d-fa3b81d083c9")
 	)
 	(segment
-		(start 45.6 40.6)
-		(end 45.356497 40.6)
+		(start 51.4 38.3)
+		(end 48.3 38.3)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(D6-K)")
-		(uuid "6ec5cefb-3c11-48ea-bb8e-ad2029325c63")
+		(uuid "9b87de20-b36a-4f0a-8cc8-0c7c7622760d")
 	)
 	(segment
-		(start 45.356497 40.6)
-		(end 44.75 39.993503)
+		(start 47.4 39.2)
+		(end 45.6 39.2)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(D6-K)")
-		(uuid "e15204ec-f686-41f3-aa38-d38c22876773")
+		(uuid "a704013b-d9a6-4454-ba41-5cfebf1d8f3d")
+	)
+	(segment
+		(start 48.3 38.3)
+		(end 47.4 39.2)
+		(width 0.5)
+		(layer "B.Cu")
+		(net "Net-(D6-K)")
+		(uuid "edc690c6-ed05-4f5b-9f1a-3f3169622208")
 	)
 	(segment
 		(start 37.05 48.85)
@@ -25398,28 +25927,20 @@
 		(uuid "9e4c0fd5-0d47-4a03-9b77-5c52f0a8a5f4")
 	)
 	(segment
-		(start 39.125 37.965)
-		(end 40.965 37.965)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(U2A--)")
-		(uuid "105d2207-eb16-42f2-8f43-894b6e453dfe")
-	)
-	(segment
-		(start 40.965 37.965)
-		(end 42.235 39.235)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(U2A--)")
-		(uuid "47179ae0-e629-422f-8d72-bebaf182e3b4")
-	)
-	(segment
 		(start 37.635 37.965)
 		(end 37.6 38)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "Net-(U2A--)")
 		(uuid "4de6a722-2a11-4c40-840c-7cfa7c0284bc")
+	)
+	(segment
+		(start 40.265 37.965)
+		(end 39.125 37.965)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "Net-(U2A--)")
+		(uuid "5339a2a2-84fb-4ddf-b362-dd5451db41ae")
 	)
 	(segment
 		(start 39.125 37.965)
@@ -25438,12 +25959,20 @@
 		(uuid "63c34978-ac20-4f3c-852c-002496e1390b")
 	)
 	(segment
-		(start 42.235 39.235)
-		(end 44.075 39.235)
+		(start 42.805 40.505)
+		(end 40.265 37.965)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "Net-(U2A--)")
-		(uuid "f729bad6-d8b7-4def-999a-7c42dae291b7")
+		(uuid "b01919b1-e6b8-40ac-9697-ac4e37afabea")
+	)
+	(segment
+		(start 44.075 40.505)
+		(end 42.805 40.505)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "Net-(U2A--)")
+		(uuid "c4233f10-004c-4cfd-a1bb-3eaf6bf6e16a")
 	)
 	(segment
 		(start 36.1625 42.9)
@@ -25574,6 +26103,14 @@
 		(uuid "ff8a62ea-e1b4-495d-bdee-2f503e801139")
 	)
 	(segment
+		(start 45.435 37.965)
+		(end 45.6 37.8)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "Net-(C17-Pad1)")
+		(uuid "1c856a22-dae4-42c3-a594-7e982dc1c205")
+	)
+	(segment
 		(start 52.725 37.075)
 		(end 52.7 37.1)
 		(width 0.5)
@@ -25588,14 +26125,6 @@
 		(layer "F.Cu")
 		(net "Net-(C17-Pad1)")
 		(uuid "99b6dc78-5e66-48ec-8cd2-2792fd4099c9")
-	)
-	(segment
-		(start 44.075 37.965)
-		(end 45.335 37.965)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(C17-Pad1)")
-		(uuid "ccd41eb3-85e6-46e9-babe-b877510c8033")
 	)
 	(segment
 		(start 52.7 37.1)
@@ -25614,12 +26143,12 @@
 		(uuid "dfdb62ab-a18a-4ab8-a4a8-eb3182b69289")
 	)
 	(segment
-		(start 45.335 37.965)
-		(end 45.6 37.7)
+		(start 44.075 37.965)
+		(end 45.435 37.965)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "Net-(C17-Pad1)")
-		(uuid "f7a0de8e-1158-43ee-90f9-99348adcbcc5")
+		(uuid "ff184154-2af0-4459-be9a-12f500d05018")
 	)
 	(via
 		(at 52.7 37.1)
@@ -25630,7 +26159,7 @@
 		(uuid "130c7f9c-f9f8-4d5e-94ea-31b6cba031f2")
 	)
 	(via
-		(at 45.6 37.7)
+		(at 45.6 37.8)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -25638,28 +26167,28 @@
 		(uuid "839725d5-10fa-4202-a43c-e1d7ec1ba017")
 	)
 	(segment
-		(start 51.256497 37.1)
-		(end 52.7 37.1)
+		(start 52.7 37.1)
+		(end 48.227208 37.1)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(C17-Pad1)")
-		(uuid "44942c90-a3a4-44ea-8353-b443e26662d4")
+		(uuid "29d5d3b2-cd2d-4865-bde4-a3c26192587b")
 	)
 	(segment
-		(start 45.6 37.7)
-		(end 50.656497 37.7)
+		(start 48.227208 37.1)
+		(end 47.527208 37.8)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(C17-Pad1)")
-		(uuid "9c60ccd8-9286-47e6-8ffe-c3eb45a7c43a")
+		(uuid "4d7e1e79-7db2-4005-9447-65a97072e369")
 	)
 	(segment
-		(start 50.656497 37.7)
-		(end 51.256497 37.1)
+		(start 47.527208 37.8)
+		(end 45.6 37.8)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(C17-Pad1)")
-		(uuid "c305c9ae-ffa7-4b5e-bdd4-8ede9a66e236")
+		(uuid "fad0f3ee-ac2e-4013-9de2-386fa977dd37")
 	)
 	(segment
 		(start 86.25 42.077512)
@@ -26166,20 +26695,28 @@
 		(uuid "018f86ab-e89c-4d18-a97b-4d324abc4b26")
 	)
 	(segment
-		(start 47.028622 38.3)
-		(end 45.722042 39.60658)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(U3B--)")
-		(uuid "031904ac-adef-4147-819c-f38c5a087dd1")
-	)
-	(segment
 		(start 47 38.3)
 		(end 47.05 38.3)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "Net-(U3B--)")
 		(uuid "90a5e821-2a7a-4760-b8fc-592ee993e391")
+	)
+	(segment
+		(start 47.05 38.3)
+		(end 47.5 38.3)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "Net-(U3B--)")
+		(uuid "ba1ba4ee-7bd8-4a9e-8db9-4d3665b51e00")
+	)
+	(segment
+		(start 47.5 38.3)
+		(end 48.6 39.4)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "Net-(U3B--)")
+		(uuid "c4a87b5e-2984-4020-a6af-5d746108c418")
 	)
 	(segment
 		(start 44.075 44.635)
@@ -26206,12 +26743,12 @@
 		(uuid "fdb24f88-4ef7-45bc-81ef-34c121895a5b")
 	)
 	(via
-		(at 45.722042 39.60658)
+		(at 48.6 39.4)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "Net-(U3B--)")
-		(uuid "7c65b6e8-2fd4-4d02-9c08-161009c3103b")
+		(uuid "738de5a1-1644-4360-a1bb-6c4ca1513339")
 	)
 	(via
 		(at 45.643503 44.643503)
@@ -26222,14 +26759,6 @@
 		(uuid "846934ec-15f7-4d79-b55b-e9579087f807")
 	)
 	(segment
-		(start 45.722042 39.60658)
-		(end 45.950083 39.60658)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(U3B--)")
-		(uuid "05e713ee-6166-46e3-abd2-dee193377284")
-	)
-	(segment
 		(start 45.7 44.643503)
 		(end 45.643503 44.643503)
 		(width 0.5)
@@ -26238,28 +26767,20 @@
 		(uuid "1c2dd3db-50ea-491d-900f-8ee1ceb3e208")
 	)
 	(segment
-		(start 45.950083 39.60658)
-		(end 46.75 40.406497)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(U3B--)")
-		(uuid "38330818-9a60-44f5-b929-8b22ff7b9837")
-	)
-	(segment
-		(start 46.75 40.406497)
-		(end 46.75 43.593503)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(U3B--)")
-		(uuid "5c1fe6f7-b050-46f0-8f93-aa266379d081")
-	)
-	(segment
-		(start 46.75 43.593503)
+		(start 48.6 41.743503)
 		(end 45.7 44.643503)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(U3B--)")
-		(uuid "d2aff16c-a11f-493d-a8bc-4c5fbbcc544a")
+		(uuid "b1a932a1-8e34-4042-a248-69982794e74a")
+	)
+	(segment
+		(start 48.6 39.4)
+		(end 48.6 41.743503)
+		(width 0.5)
+		(layer "B.Cu")
+		(net "Net-(U3B--)")
+		(uuid "d0718063-c274-42da-a280-aa3fbc50ea6f")
 	)
 	(segment
 		(start 67.94528 47.5)
@@ -26686,60 +27207,52 @@
 		(uuid "7ce0632a-3c8f-4806-b3db-d5e69f4223f7")
 	)
 	(segment
-		(start 49.95 36.15)
+		(start 53.65 36.706497)
 		(end 53.093503 36.15)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(U3A-+)")
-		(uuid "314ad999-06dc-4dd4-892b-82192833bc14")
+		(uuid "151c4b46-d721-403d-8039-0f9aee0945f0")
+	)
+	(segment
+		(start 42.5 45.9)
+		(end 45.730509 45.9)
+		(width 0.5)
+		(layer "B.Cu")
+		(net "Net-(U3A-+)")
+		(uuid "1c5e2c79-b408-450b-bd1e-b6f0d9ad473b")
 	)
 	(segment
 		(start 53.65 37.980509)
-		(end 45.880509 45.75)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(U3A-+)")
-		(uuid "56e32cf5-4742-411d-b55f-a27a6a177a10")
-	)
-	(segment
-		(start 53.65 36.706497)
-		(end 53.65 37.980509)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(U3A-+)")
-		(uuid "a4b6b311-d893-4184-a8a2-ba4e89c2088d")
-	)
-	(segment
-		(start 48.6 34.8)
-		(end 49.95 36.15)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "Net-(U3A-+)")
-		(uuid "b3a35f94-19ed-45f2-a217-69a429963dcf")
-	)
-	(segment
-		(start 53.093503 36.15)
 		(end 53.65 36.706497)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(U3A-+)")
-		(uuid "cd7e10e4-b096-4e16-84e8-57aff619cc44")
+		(uuid "382a2350-a610-4382-82d1-7ec8b62959c3")
 	)
 	(segment
-		(start 45.880509 45.75)
-		(end 42.65 45.75)
+		(start 45.730509 45.9)
+		(end 53.65 37.980509)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(U3A-+)")
-		(uuid "f31d669f-5384-40a8-ac45-85c780f51203")
+		(uuid "4c10b94f-a02a-4706-9934-b27f4f72176d")
 	)
 	(segment
-		(start 42.65 45.75)
-		(end 42.5 45.9)
+		(start 53.093503 36.15)
+		(end 49.95 36.15)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "Net-(U3A-+)")
-		(uuid "f3d7e79d-156d-4eb0-a38c-7ca1811d5ad5")
+		(uuid "799dadea-6379-419b-b0c2-b801ac83e72f")
+	)
+	(segment
+		(start 49.95 36.15)
+		(end 48.6 34.8)
+		(width 0.5)
+		(layer "B.Cu")
+		(net "Net-(U3A-+)")
+		(uuid "f3202946-2cfc-4596-8d66-2d25da46c004")
 	)
 	(segment
 		(start 42.535 43.365)
@@ -28246,6 +28759,68 @@
 		)
 	)
 	(zone
+		(net "GND1")
+		(layer "F.Cu")
+		(uuid "f8fdbbb3-ddac-48a7-922c-96c08e81b0db")
+		(hatch edge 0.5)
+		(priority 15)
+		(connect_pads yes
+			(clearance 0.4)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 22.6 41.8) (xy 22.6 46.2) (xy 33.7 46.2) (xy 33.7 41.8)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 27.192539 41.819685) (xy 27.238294 41.872489) (xy 27.2495 41.924) (xy 27.2495 44.584191) (xy 27.229815 44.65123)
+				(xy 27.213181 44.671872) (xy 26.716872 45.168181) (xy 26.655549 45.201666) (xy 26.629191 45.2045)
+				(xy 25.056898 45.2045) (xy 25.017853 45.209188) (xy 24.968438 45.215122) (xy 24.827656 45.270639)
+				(xy 24.707077 45.362077) (xy 24.615639 45.482656) (xy 24.560122 45.623438) (xy 24.557348 45.646542)
+				(xy 24.5495 45.711898) (xy 24.5495 45.711903) (xy 24.5495 46.076) (xy 24.529815 46.143039) (xy 24.477011 46.188794)
+				(xy 24.4255 46.2) (xy 22.968678 46.2) (xy 22.901639 46.180315) (xy 22.868361 46.148887) (xy 22.85467 46.130043)
+				(xy 22.729958 46.005331) (xy 22.729957 46.00533) (xy 22.701613 45.984737) (xy 22.658949 45.929407)
+				(xy 22.6505 45.88442) (xy 22.6505 45.295579) (xy 22.670185 45.22854) (xy 22.701614 45.195261) (xy 22.729957 45.17467)
+				(xy 22.85467 45.049957) (xy 22.958338 44.90727) (xy 23.038408 44.750123) (xy 23.09291 44.582384)
+				(xy 23.101774 44.52642) (xy 23.1205 44.40819) (xy 23.1205 44.231809) (xy 23.09291 44.057615) (xy 23.038406 43.889872)
+				(xy 22.958337 43.732729) (xy 22.862267 43.6005) (xy 22.85467 43.590043) (xy 22.729957 43.46533)
+				(xy 22.651114 43.408047) (xy 22.608449 43.352716) (xy 22.6 43.307729) (xy 22.6 41.972869) (xy 22.619685 41.90583)
+				(xy 22.672489 41.860075) (xy 22.741647 41.850131) (xy 22.78712 41.866136) (xy 22.889602 41.926744)
+				(xy 22.931224 41.938836) (xy 23.047426 41.972597) (xy 23.047429 41.972597) (xy 23.047431 41.972598)
+				(xy 23.084306 41.9755) (xy 23.084314 41.9755) (xy 24.015686 41.9755) (xy 24.015694 41.9755) (xy 24.052569 41.972598)
+				(xy 24.052571 41.972597) (xy 24.052573 41.972597) (xy 24.094191 41.960505) (xy 24.210398 41.926744)
+				(xy 24.351865 41.843081) (xy 24.35187 41.843076) (xy 24.358628 41.836319) (xy 24.419951 41.802834)
+				(xy 24.446309 41.8) (xy 27.1255 41.8)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 32.326359 41.80435) (xy 32.340952 41.803808) (xy 32.373578 41.817268) (xy 32.384796 41.823901)
+				(xy 32.389602 41.826744) (xy 32.422559 41.836319) (xy 32.547426 41.872597) (xy 32.547429 41.872597)
+				(xy 32.547431 41.872598) (xy 32.584306 41.8755) (xy 32.584314 41.8755) (xy 33.515686 41.8755) (xy 33.515694 41.8755)
+				(xy 33.552569 41.872598) (xy 33.552577 41.872595) (xy 33.553705 41.87239) (xy 33.55435 41.872457)
+				(xy 33.558886 41.872101) (xy 33.558952 41.872942) (xy 33.623191 41.8797) (xy 33.677694 41.923417)
+				(xy 33.699911 41.98966) (xy 33.7 41.994369) (xy 33.7 46.076) (xy 33.680315 46.143039) (xy 33.627511 46.188794)
+				(xy 33.576 46.2) (xy 32.3745 46.2) (xy 32.307461 46.180315) (xy 32.261706 46.127511) (xy 32.2505 46.076)
+				(xy 32.2505 45.711903) (xy 32.2505 45.711898) (xy 32.239877 45.623436) (xy 32.184361 45.482658)
+				(xy 32.18436 45.482657) (xy 32.18436 45.482656) (xy 32.092922 45.362077) (xy 31.972343 45.270639)
+				(xy 31.831561 45.215122) (xy 31.785926 45.209642) (xy 31.743102 45.2045) (xy 31.743097 45.2045)
+				(xy 30.170809 45.2045) (xy 30.10377 45.184815) (xy 30.083128 45.168181) (xy 29.586819 44.671872)
+				(xy 29.553334 44.610549) (xy 29.5505 44.584191) (xy 29.5505 42.1561) (xy 29.570185 42.089061) (xy 29.586819 42.068419)
+				(xy 29.818919 41.836319) (xy 29.880242 41.802834) (xy 29.9066 41.8) (xy 32.310458 41.8)
+			)
+		)
+	)
+	(zone
 		(net "Net-(D1-K)")
 		(layer "B.Cu")
 		(uuid "04058d16-e57b-4851-b3d7-847edd656c8a")
@@ -28593,30 +29168,30 @@
 				(xy 73.226416 38.895683) (xy 73.1995 39.031) (xy 73.1995 39.124626) (xy 73.194237 39.142546) (xy 73.226416 39.304315)
 				(xy 73.226417 39.304319) (xy 73.226418 39.304322) (xy 73.226421 39.304332) (xy 73.226424 39.30434)
 				(xy 73.226429 39.304354) (xy 73.279217 39.431797) (xy 73.279222 39.431806) (xy 73.279232 39.431823)
-				(xy 73.355886 39.546543) (xy 73.355887 39.546544) (xy 73.355892 39.54655) (xy 73.453448 39.644106)
-				(xy 73.453454 39.644111) (xy 73.453458 39.644114) (xy 73.568182 39.720771) (xy 73.568195 39.720778)
-				(xy 73.568197 39.720778) (xy 73.568201 39.720781) (xy 73.637537 39.7495) (xy 73.686143 39.769633)
-				(xy 73.690061 39.771256) (xy 73.69447 39.773341) (xy 73.831001 39.8005) (xy 73.968995 39.8005) (xy 73.968996 39.8005)
-				(xy 73.995394 39.795248) (xy 74.060041 39.782389) (xy 74.104328 39.77358) (xy 74.132924 39.761733)
-				(xy 74.140173 39.759716) (xy 74.142031 39.759742) (xy 74.149242 39.757555) (xy 74.172739 39.752882)
-				(xy 74.196926 39.7505) (xy 77.003074 39.7505) (xy 77.027261 39.752882) (xy 77.050758 39.757555)
-				(xy 77.074015 39.764609) (xy 77.090076 39.771262) (xy 77.094473 39.773341) (xy 77.095669 39.773579)
-				(xy 77.095672 39.77358) (xy 77.095674 39.77358) (xy 77.095676 39.77358) (xy 77.095677 39.773581)
-				(xy 77.156884 39.785756) (xy 77.231001 39.8005) (xy 77.368995 39.8005) (xy 77.368996 39.8005) (xy 77.414518 39.791444)
-				(xy 77.460041 39.782389) (xy 77.504328 39.77358) (xy 77.631811 39.720775) (xy 77.746542 39.644114)
-				(xy 77.844114 39.546542) (xy 77.920775 39.431811) (xy 77.97358 39.304328) (xy 77.993937 39.201987)
-				(xy 78.0005 39.168995) (xy 78.0005 39.031004) (xy 78.0005 39.031001) (xy 77.973341 38.894469) (xy 77.971255 38.890059)
-				(xy 77.964809 38.874497) (xy 77.964808 38.874495) (xy 77.953468 38.847117) (xy 77.920778 38.768195)
-				(xy 77.920771 38.768182) (xy 77.844114 38.653458) (xy 77.844111 38.653454) (xy 77.844106 38.653448)
-				(xy 77.74655 38.555892) (xy 77.746544 38.555887) (xy 77.746543 38.555886) (xy 77.631823 38.479232)
-				(xy 77.631822 38.479231) (xy 77.631817 38.479228) (xy 77.631804 38.479221) (xy 77.631797 38.479217)
-				(xy 77.504354 38.426429) (xy 77.50434 38.426424) (xy 77.504332 38.426421) (xy 77.504322 38.426418)
-				(xy 77.504319 38.426417) (xy 77.504315 38.426416) (xy 77.368998 38.3995) (xy 77.368995 38.3995)
-				(xy 77.368993 38.3995) (xy 77.231007 38.3995) (xy 77.231005 38.3995) (xy 77.231 38.3995) (xy 77.095688 38.426414)
-				(xy 77.095681 38.426416) (xy 77.095659 38.426424) (xy 77.074019 38.435388) (xy 77.050765 38.442442)
-				(xy 77.027272 38.447116) (xy 77.003076 38.4495) (xy 74.216104 38.4495) (xy 74.181169 38.444477)
-				(xy 74.170315 38.44129) (xy 74.111537 38.403516) (xy 74.082512 38.33996) (xy 74.092453 38.270808)
-				(xy 74.093425 38.268679) (xy 74.137328 38.217089) (xy 74.150739 38.208128) (xy 74.22479 38.158648)
+				(xy 73.355887 39.546544) (xy 73.355892 39.54655) (xy 73.453448 39.644106) (xy 73.453454 39.644111)
+				(xy 73.453458 39.644114) (xy 73.568182 39.720771) (xy 73.568195 39.720778) (xy 73.568197 39.720778)
+				(xy 73.568201 39.720781) (xy 73.637537 39.7495) (xy 73.686143 39.769633) (xy 73.690061 39.771256)
+				(xy 73.69447 39.773341) (xy 73.831001 39.8005) (xy 73.968995 39.8005) (xy 73.968996 39.8005) (xy 74.005739 39.79319)
+				(xy 74.089824 39.776465) (xy 74.104328 39.77358) (xy 74.13083 39.762601) (xy 74.135825 39.761012)
+				(xy 74.138007 39.760962) (xy 74.149242 39.757555) (xy 74.172739 39.752882) (xy 74.196926 39.7505)
+				(xy 77.003074 39.7505) (xy 77.027261 39.752882) (xy 77.050758 39.757555) (xy 77.074015 39.764609)
+				(xy 77.090076 39.771262) (xy 77.094473 39.773341) (xy 77.095669 39.773579) (xy 77.095672 39.77358)
+				(xy 77.095674 39.77358) (xy 77.095676 39.77358) (xy 77.095677 39.773581) (xy 77.156884 39.785756)
+				(xy 77.231001 39.8005) (xy 77.368995 39.8005) (xy 77.368996 39.8005) (xy 77.489824 39.776465) (xy 77.504328 39.77358)
+				(xy 77.631811 39.720775) (xy 77.746542 39.644114) (xy 77.844114 39.546542) (xy 77.920775 39.431811)
+				(xy 77.97358 39.304328) (xy 77.982389 39.260041) (xy 77.995193 39.195672) (xy 78.0005 39.168996)
+				(xy 78.0005 39.031001) (xy 77.97676 38.911657) (xy 77.973581 38.895677) (xy 77.97358 38.895676)
+				(xy 77.973341 38.894471) (xy 77.971256 38.890062) (xy 77.964811 38.874502) (xy 77.962193 38.868182)
+				(xy 77.920778 38.768195) (xy 77.920771 38.768182) (xy 77.844114 38.653458) (xy 77.844111 38.653454)
+				(xy 77.844106 38.653448) (xy 77.74655 38.555892) (xy 77.746544 38.555887) (xy 77.746543 38.555886)
+				(xy 77.631823 38.479232) (xy 77.631822 38.479231) (xy 77.631817 38.479228) (xy 77.631804 38.479221)
+				(xy 77.631797 38.479217) (xy 77.504354 38.426429) (xy 77.50434 38.426424) (xy 77.504332 38.426421)
+				(xy 77.504322 38.426418) (xy 77.504319 38.426417) (xy 77.504315 38.426416) (xy 77.368998 38.3995)
+				(xy 77.368995 38.3995) (xy 77.368993 38.3995) (xy 77.231007 38.3995) (xy 77.231005 38.3995) (xy 77.231 38.3995)
+				(xy 77.095688 38.426414) (xy 77.095681 38.426416) (xy 77.095659 38.426424) (xy 77.074019 38.435388)
+				(xy 77.050765 38.442442) (xy 77.027272 38.447116) (xy 77.003076 38.4495) (xy 74.216104 38.4495)
+				(xy 74.181169 38.444477) (xy 74.170315 38.44129) (xy 74.111537 38.403516) (xy 74.082512 38.33996)
+				(xy 74.092453 38.270808) (xy 74.093425 38.268679) (xy 74.137328 38.217089) (xy 74.207428 38.170249)
 				(xy 74.246542 38.144114) (xy 74.344114 38.046542) (xy 74.420775 37.931811) (xy 74.47358 37.804328)
 				(xy 74.489651 37.723533) (xy 74.492969 37.706855) (xy 74.492969 37.706852) (xy 74.493699 37.703185)
 				(xy 74.5005 37.668995) (xy 74.5005 37.531004) (xy 74.473581 37.395677) (xy 74.47358 37.395676) (xy 74.47358 37.395672)
@@ -28797,27 +29372,27 @@
 				(xy 27.895677 40.173581) (xy 27.956884 40.185756) (xy 28.031001 40.2005) (xy 28.168995 40.2005)
 				(xy 28.168996 40.2005) (xy 28.195394 40.195248) (xy 28.260041 40.182389) (xy 28.304328 40.17358)
 				(xy 28.332924 40.161733) (xy 28.340173 40.159716) (xy 28.342031 40.159742) (xy 28.349242 40.157555)
-				(xy 28.372739 40.152882) (xy 28.396926 40.1505) (xy 30.44557 40.1505) (xy 30.492679 40.141128) (xy 30.530112 40.133682)
-				(xy 30.571241 40.125501) (xy 30.689624 40.076465) (xy 30.708176 40.064069) (xy 30.710773 40.062333)
-				(xy 30.710775 40.062333) (xy 30.714564 40.059801) (xy 30.714565 40.059801) (xy 30.775626 40.019)
-				(xy 30.796166 40.005277) (xy 34.815432 35.986009) (xy 34.843681 35.964863) (xy 34.855864 35.95821)
-				(xy 34.924138 35.94336) (xy 34.989599 35.967777) (xy 34.993393 35.970617) (xy 34.9938 35.970922)
-				(xy 35.034041 36.022729) (xy 35.079218 36.131797) (xy 35.079223 36.131808) (xy 35.079232 36.131823)
-				(xy 35.155884 36.24654) (xy 35.155886 36.246543) (xy 35.155892 36.24655) (xy 35.253448 36.344106)
-				(xy 35.253454 36.344111) (xy 35.253458 36.344114) (xy 35.368182 36.420771) (xy 35.368195 36.420778)
-				(xy 35.495667 36.473578) (xy 35.495672 36.47358) (xy 35.495676 36.47358) (xy 35.495677 36.473581)
-				(xy 35.539957 36.482389) (xy 35.631002 36.5005) (xy 35.768995 36.5005) (xy 35.768996 36.5005) (xy 35.800515 36.49423)
-				(xy 35.860041 36.482389) (xy 35.904328 36.47358) (xy 35.932924 36.461733) (xy 35.940173 36.459716)
-				(xy 35.942031 36.459742) (xy 35.949242 36.457555) (xy 35.972739 36.452882) (xy 35.996926 36.4505)
-				(xy 36.404865 36.4505) (xy 36.439797 36.455521) (xy 36.465041 36.462934) (xy 36.517787 36.49423)
-				(xy 37.223736 37.200179) (xy 37.244885 37.22843) (xy 37.251537 37.240612) (xy 37.266389 37.308885)
-				(xy 37.241973 37.37435) (xy 37.241959 37.374368) (xy 37.238819 37.378561) (xy 37.187027 37.41879)
-				(xy 37.175585 37.42353) (xy 37.175573 37.423536) (xy 37.069029 37.494727) (xy 37.06903 37.494727)
-				(xy 36.013185 38.550573) (xy 36.000325 38.5602) (xy 35.984934 38.571722) (xy 35.961846 38.58433)
-				(xy 35.902416 38.5995) (xy 35.123574 38.5995) (xy 35.088635 38.594476) (xy 35.075317 38.590565)
-				(xy 35.01654 38.552789) (xy 34.987519 38.48924) (xy 34.986079 38.479228) (xy 34.985952 38.478342)
-				(xy 34.987072 38.436502) (xy 35.000069 38.371161) (xy 35.0005 38.369178) (xy 35.0005 38.231001)
-				(xy 34.973341 38.094471) (xy 34.971256 38.090063) (xy 34.963237 38.070701) (xy 34.931901 37.995048)
+				(xy 28.372739 40.152882) (xy 28.396926 40.1505) (xy 30.44557 40.1505) (xy 30.490754 40.141511) (xy 30.532697 40.133168)
+				(xy 30.571241 40.125501) (xy 30.689624 40.076465) (xy 30.714564 40.059801) (xy 30.714565 40.059801)
+				(xy 30.775626 40.019) (xy 30.796166 40.005277) (xy 34.815432 35.986009) (xy 34.843681 35.964863)
+				(xy 34.855864 35.95821) (xy 34.924138 35.94336) (xy 34.989599 35.967777) (xy 34.993393 35.970617)
+				(xy 34.9938 35.970922) (xy 35.034041 36.022729) (xy 35.079218 36.131797) (xy 35.079223 36.131808)
+				(xy 35.079232 36.131823) (xy 35.155884 36.24654) (xy 35.155886 36.246543) (xy 35.155892 36.24655)
+				(xy 35.253448 36.344106) (xy 35.253454 36.344111) (xy 35.253458 36.344114) (xy 35.368182 36.420771)
+				(xy 35.368195 36.420778) (xy 35.495667 36.473578) (xy 35.495672 36.47358) (xy 35.495676 36.47358)
+				(xy 35.495677 36.473581) (xy 35.539957 36.482389) (xy 35.631002 36.5005) (xy 35.768995 36.5005)
+				(xy 35.768996 36.5005) (xy 35.800515 36.49423) (xy 35.860041 36.482389) (xy 35.904328 36.47358)
+				(xy 35.932924 36.461733) (xy 35.940173 36.459716) (xy 35.942031 36.459742) (xy 35.949242 36.457555)
+				(xy 35.972739 36.452882) (xy 35.996926 36.4505) (xy 36.404865 36.4505) (xy 36.439797 36.455521)
+				(xy 36.465041 36.462934) (xy 36.517787 36.49423) (xy 37.223736 37.200179) (xy 37.244885 37.22843)
+				(xy 37.251537 37.240612) (xy 37.266389 37.308885) (xy 37.241973 37.37435) (xy 37.241959 37.374368)
+				(xy 37.238819 37.378561) (xy 37.187027 37.41879) (xy 37.175585 37.42353) (xy 37.175573 37.423536)
+				(xy 37.069029 37.494727) (xy 37.06903 37.494727) (xy 36.013185 38.550573) (xy 36.000325 38.5602)
+				(xy 35.984934 38.571722) (xy 35.961846 38.58433) (xy 35.902416 38.5995) (xy 35.123574 38.5995) (xy 35.088635 38.594476)
+				(xy 35.075317 38.590565) (xy 35.01654 38.552789) (xy 34.987519 38.48924) (xy 34.986079 38.479228)
+				(xy 34.985952 38.478342) (xy 34.987072 38.436502) (xy 35.000069 38.371161) (xy 35.0005 38.369178)
+				(xy 35.0005 38.231001) (xy 34.979779 38.126836) (xy 34.973581 38.095677) (xy 34.97358 38.095676)
+				(xy 34.973341 38.094472) (xy 34.97126 38.090072) (xy 34.962388 38.068651) (xy 34.931901 37.995048)
 				(xy 34.920781 37.968201) (xy 34.920776 37.968192) (xy 34.920771 37.968182) (xy 34.844114 37.853458)
 				(xy 34.844111 37.853454) (xy 34.844106 37.853448) (xy 34.74655 37.755892) (xy 34.746544 37.755887)
 				(xy 34.746543 37.755886) (xy 34.631823 37.679232) (xy 34.631822 37.679231) (xy 34.631817 37.679228)
@@ -28833,42 +29408,44 @@
 				(xy 31.824493 39.643978) (xy 31.7995 39.769628) (xy 31.7995 43.954864) (xy 31.799499 43.954866)
 				(xy 31.7995 43.954867) (xy 31.794476 43.989801) (xy 31.787064 44.015042) (xy 31.755769 44.067786)
 				(xy 29.194132 46.629422) (xy 29.165879 46.650573) (xy 29.153697 46.657225) (xy 29.085424 46.672077)
-				(xy 29.019961 46.647661) (xy 29.011141 46.641059) (xy 28.982353 46.610686) (xy 28.976135 46.60138)
-				(xy 28.944111 46.553454) (xy 28.944107 46.55345) (xy 28.944105 46.553447) (xy 28.84655 46.455892)
-				(xy 28.846544 46.455887) (xy 28.846543 46.455886) (xy 28.731814 46.379226) (xy 28.731802 46.379221)
-				(xy 28.710159 46.370255) (xy 28.688727 46.358799) (xy 28.668802 46.345486) (xy 28.65001 46.330064)
-				(xy 25.435233 43.115287) (xy 22.214674 39.894727) (xy 22.214673 39.894726) (xy 22.138926 39.844114)
-				(xy 22.108127 39.823535) (xy 22.108124 39.823533) (xy 22.108119 39.823531) (xy 22.070943 39.808133)
-				(xy 22.070942 39.808132) (xy 21.993805 39.776181) (xy 21.991248 39.775014) (xy 21.98974 39.774497)
-				(xy 21.986301 39.773814) (xy 21.986296 39.773813) (xy 21.985124 39.77358) (xy 21.985122 39.773579)
-				(xy 21.985118 39.773577) (xy 21.985111 39.773577) (xy 21.965283 39.769633) (xy 21.965282 39.769633)
-				(xy 21.914676 39.759566) (xy 21.864072 39.7495) (xy 21.864071 39.7495) (xy 21.864069 39.7495) (xy 17.692329 39.7495)
-				(xy 17.692324 39.749499) (xy 17.692322 39.7495) (xy 17.657388 39.744475) (xy 17.642389 39.74007)
-				(xy 17.583643 39.702327) (xy 17.583614 39.702293) (xy 17.583613 39.702293) (xy 17.583612 39.702291)
-				(xy 17.582456 39.700958) (xy 17.554975 39.646075) (xy 17.553331 39.638515) (xy 17.550499 39.612166)
-				(xy 17.550499 39.118483) (xy 17.550499 39.118482) (xy 17.550498 39.118475) (xy 17.535646 39.024696)
-				(xy 17.47805 38.911658) (xy 17.478046 38.911654) (xy 17.478045 38.911652) (xy 17.388347 38.821954)
-				(xy 17.388344 38.821952) (xy 17.388342 38.82195) (xy 17.38834 38.821949) (xy 17.388339 38.821948)
-				(xy 17.311519 38.782805) (xy 17.311519 38.782806) (xy 17.310258 38.782163) (xy 17.275301 38.764352)
-				(xy 17.275299 38.764351) (xy 17.275298 38.764351) (xy 17.275296 38.76435) (xy 17.18153 38.7495)
-				(xy 17.181524 38.7495) (xy 15.418482 38.7495) (xy 15.418478 38.7495) (xy 15.353846 38.759736) (xy 15.353842 38.759737)
-				(xy 15.337519 38.762323) (xy 15.324696 38.764354) (xy 15.211658 38.82195) (xy 15.211657 38.821951)
-				(xy 15.211652 38.821954) (xy 15.208652 38.824953) (xy 15.208649 38.824955) (xy 15.121953 38.911651)
-				(xy 15.121832 38.911889) (xy 15.1159 38.923534) (xy 15.115899 38.923535) (xy 15.115897 38.923538)
-				(xy 15.064352 39.024696) (xy 15.06435 39.024703) (xy 15.0495 39.118469) (xy 15.0495 39.118475) (xy 15.0495 40.881517)
-				(xy 15.059799 40.946542) (xy 15.064354 40.975304) (xy 15.108912 41.062755) (xy 15.111077 41.068232)
-				(xy 15.111101 41.068496) (xy 15.121281 41.087139) (xy 15.122938 41.090279) (xy 15.124491 41.093328)
-				(xy 15.12572 41.095271) (xy 15.135887 41.113889) (xy 15.139676 41.131307) (xy 15.148222 41.146955)
-				(xy 15.14695 41.16474) (xy 15.150741 41.182161) (xy 15.144511 41.198863) (xy 15.143241 41.216647)
-				(xy 15.132556 41.23092) (xy 15.126327 41.247626) (xy 15.112054 41.25831) (xy 15.101372 41.272583)
-				(xy 15.070396 41.289499) (xy 15.063209 41.29218) (xy 15.01987 41.3) (xy 12.54233 41.3) (xy 12.507389 41.294975)
-				(xy 12.49239 41.29057) (xy 12.433644 41.252827) (xy 12.432457 41.251458) (xy 12.404977 41.196583)
-				(xy 12.403332 41.189021) (xy 12.4005 41.162668) (xy 12.4005 28.128541) (xy 12.420185 28.061502)
-				(xy 12.472989 28.015747) (xy 12.533349 28.004857) (xy 12.54233 28.0055) (xy 16.838156 28.0055) (xy 16.838157 28.0055)
-				(xy 16.938448 27.992902) (xy 16.997878 27.977732) (xy 17.091934 27.940722) (xy 17.115022 27.928114)
-				(xy 17.163686 27.896838) (xy 17.191937 27.875689) (xy 17.235658 27.837805) (xy 23.931643 21.141818)
-				(xy 23.992966 21.108334) (xy 24.019324 21.1055) (xy 30.7705 21.1055) (xy 30.837539 21.125185) (xy 30.883294 21.177989)
-				(xy 30.8945 21.2295) (xy 30.8945 25.662668) (xy 30.896821 25.705995) (xy 30.898719 25.723659) (xy 30.899652 25.732341)
+				(xy 29.019961 46.647661) (xy 29.011141 46.641059) (xy 28.982353 46.610686) (xy 28.97681 46.60239)
+				(xy 28.944111 46.553454) (xy 28.944107 46.55345) (xy 28.944105 46.553447) (xy 28.846798 46.45614)
+				(xy 28.846795 46.456138) (xy 28.846544 46.455887) (xy 28.846541 46.455885) (xy 28.731817 46.379228)
+				(xy 28.731807 46.379223) (xy 28.701053 46.366484) (xy 28.692645 46.361312) (xy 28.691916 46.360503)
+				(xy 28.688727 46.358799) (xy 28.668802 46.345486) (xy 28.65001 46.330064) (xy 25.435233 43.115287)
+				(xy 22.214674 39.894727) (xy 22.214673 39.894726) (xy 22.214671 39.894724) (xy 22.214668 39.894722)
+				(xy 22.183027 39.87358) (xy 22.183027 39.873581) (xy 22.10813 39.823537) (xy 22.108125 39.823534)
+				(xy 22.106613 39.822908) (xy 22.101454 39.820771) (xy 21.997764 39.777821) (xy 21.993805 39.776181)
+				(xy 21.993803 39.776179) (xy 21.991251 39.775015) (xy 21.98974 39.774497) (xy 21.986301 39.773814)
+				(xy 21.986296 39.773813) (xy 21.985124 39.77358) (xy 21.985122 39.773579) (xy 21.985118 39.773577)
+				(xy 21.985111 39.773577) (xy 21.965283 39.769633) (xy 21.965282 39.769633) (xy 21.914676 39.759566)
+				(xy 21.864072 39.7495) (xy 21.864071 39.7495) (xy 21.864069 39.7495) (xy 17.692329 39.7495) (xy 17.692324 39.749499)
+				(xy 17.692322 39.7495) (xy 17.657388 39.744475) (xy 17.642389 39.74007) (xy 17.583643 39.702327)
+				(xy 17.583614 39.702293) (xy 17.583613 39.702293) (xy 17.583612 39.702291) (xy 17.582456 39.700958)
+				(xy 17.554975 39.646075) (xy 17.553331 39.638515) (xy 17.550499 39.612166) (xy 17.550499 39.118483)
+				(xy 17.550499 39.118482) (xy 17.550498 39.118475) (xy 17.535646 39.024696) (xy 17.47805 38.911658)
+				(xy 17.478046 38.911654) (xy 17.478045 38.911652) (xy 17.388347 38.821954) (xy 17.388344 38.821952)
+				(xy 17.388342 38.82195) (xy 17.38834 38.821949) (xy 17.388339 38.821948) (xy 17.311519 38.782805)
+				(xy 17.311519 38.782806) (xy 17.310258 38.782163) (xy 17.275301 38.764352) (xy 17.275299 38.764351)
+				(xy 17.275298 38.764351) (xy 17.275296 38.76435) (xy 17.18153 38.7495) (xy 17.181524 38.7495) (xy 15.418482 38.7495)
+				(xy 15.418478 38.7495) (xy 15.353846 38.759736) (xy 15.353842 38.759737) (xy 15.337519 38.762323)
+				(xy 15.324696 38.764354) (xy 15.211658 38.82195) (xy 15.211657 38.821951) (xy 15.211652 38.821954)
+				(xy 15.208652 38.824953) (xy 15.208649 38.824955) (xy 15.121953 38.911651) (xy 15.121832 38.911889)
+				(xy 15.1159 38.923534) (xy 15.115899 38.923535) (xy 15.115897 38.923538) (xy 15.064352 39.024696)
+				(xy 15.06435 39.024703) (xy 15.0495 39.118469) (xy 15.0495 39.118475) (xy 15.0495 40.881517) (xy 15.059799 40.946542)
+				(xy 15.064354 40.975304) (xy 15.108912 41.062755) (xy 15.111077 41.068232) (xy 15.111101 41.068496)
+				(xy 15.121281 41.087139) (xy 15.122938 41.090279) (xy 15.124491 41.093328) (xy 15.12572 41.095271)
+				(xy 15.135887 41.113889) (xy 15.139676 41.131307) (xy 15.148222 41.146955) (xy 15.14695 41.16474)
+				(xy 15.150741 41.182161) (xy 15.144511 41.198863) (xy 15.143241 41.216647) (xy 15.132556 41.23092)
+				(xy 15.126327 41.247626) (xy 15.112054 41.25831) (xy 15.101372 41.272583) (xy 15.070396 41.289499)
+				(xy 15.063209 41.29218) (xy 15.01987 41.3) (xy 12.54233 41.3) (xy 12.507389 41.294975) (xy 12.49239 41.29057)
+				(xy 12.433644 41.252827) (xy 12.432457 41.251458) (xy 12.404977 41.196583) (xy 12.403332 41.189021)
+				(xy 12.4005 41.162668) (xy 12.4005 28.128541) (xy 12.420185 28.061502) (xy 12.472989 28.015747)
+				(xy 12.533349 28.004857) (xy 12.54233 28.0055) (xy 16.838156 28.0055) (xy 16.838157 28.0055) (xy 16.938448 27.992902)
+				(xy 16.997878 27.977732) (xy 17.091934 27.940722) (xy 17.115022 27.928114) (xy 17.163686 27.896838)
+				(xy 17.191937 27.875689) (xy 17.235658 27.837805) (xy 23.931643 21.141818) (xy 23.992966 21.108334)
+				(xy 24.019324 21.1055) (xy 30.7705 21.1055) (xy 30.837539 21.125185) (xy 30.883294 21.177989) (xy 30.8945 21.2295)
+				(xy 30.8945 25.662668) (xy 30.896821 25.705995) (xy 30.898719 25.723659) (xy 30.899652 25.732341)
 				(xy 30.906599 25.775217) (xy 30.908245 25.782783) (xy 30.941898 25.878151) (xy 30.969376 25.933022)
 				(xy 30.969383 25.933035) (xy 31.025579 26.017093) (xy 31.025584 26.0171) (xy 31.026771 26.018469)
 				(xy 31.026773 26.018471) (xy 31.049099 26.037808) (xy 31.113958 26.093984) (xy 31.172704 26.131727)
